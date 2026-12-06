@@ -24,10 +24,10 @@ let subtotal = 0;
 barangCheckout.forEach(function (barang) {
   const totalBarang = barang.harga * barang.jumlah;
 
-  // Pakai foto jika ada, kalau tidak pakai emoji
+  // Pakai foto jika ada, kalau tidak pakai ikon
   const tampilanGambar = barang.gambar
     ? `<img src="${barang.gambar}" alt="${barang.nama}">`
-    : barang.emoji;
+    : `<i class="bi ${barang.ikon}"></i>`;
   subtotal += totalBarang;
 
   daftarBarang.innerHTML += `

@@ -29,6 +29,9 @@ function buatVideo(produk) {
     </div>`;
 }
 
+// Jumlah yang dipilih. Harus dideklarasikan di atas, sebelum isiHalaman() dijalankan.
+let jumlah = 1;
+
 // ============ 2. Cari produk berdasarkan id di alamat ============
 const idProduk = new URLSearchParams(window.location.search).get('id');
 const produk   = daftarProduk.find(function (p) { return p.id === idProduk; });
@@ -96,8 +99,6 @@ function isiHalaman() {
 }
 
 // ============ 4. Pilih jumlah ============
-let jumlah = 1;
-
 function perbaruiTotal() {
   document.getElementById('jumlahProduk').textContent = jumlah;
   document.getElementById('totalProduk').textContent  = formatRupiah(produk.harga * jumlah);
@@ -123,7 +124,7 @@ document.getElementById('tombolBeli').addEventListener('click', function () {
   const barangCheckout = [{
     id:     produk.id,
     nama:   produk.nama,
-    emoji:  produk.emoji,
+    ikon:   produk.ikon,
     gambar: produk.gambar,
     harga:  produk.harga,
     jumlah: jumlah
@@ -136,11 +137,14 @@ document.getElementById('tombolBeli').addEventListener('click', function () {
 
 // ============ 5b. Tombol "Tambah ke keranjang" ============
 document.getElementById('tombolKeranjang').addEventListener('click', function () {
-  tambahKeKeranjang(produk.id, jumlah);
+  const berhasil = tambahKeKeranjang(produk.id, jumlah);
 
-  // Tampilkan notifikasi Bootstrap
-  const toast = document.getElementById('toastKeranjang');
-  bootstrap.Toast.getOrCreateInstance(toast).show();
+  // tampilkanNotifikasi() ada di keranjang.js (Toast Bootstrap)
+  tampilkanNotifikasi(
+    berhasil ? 'Produk ditambahkan ke keranjang.'
+             : 'Gagal menyimpan. Buka situs lewat server lokal (mis. Live Server di VS Code).',
+    berhasil
+  );
 });
 
 // ============ 6. Produk lainnya (maksimal 4, selain produk ini) ============
@@ -158,7 +162,10 @@ function tampilkanProdukLain() {
           <a href="produk.html?id=${p.id}" class="stretched-link" aria-label="${p.nama}"></a>
           <div class="gambar-produk sedang mb-3">${buatGambar(p)}</div>
           <p class="small mb-1">${p.nama}</p>
-          <strong>${formatRupiah(p.harga)}</strong>
+          <strong class="d-block mb-2">${formatRupiah(p.harga)}</strong>
+          <button class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="${p.id}">
+            <i class="bi bi-cart-plus"></i> Keranjang
+          </button>
         </div>
       </div>
     `;
