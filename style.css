@@ -1,0 +1,98 @@
+/* Luxe Shop - gaya kustom di atas Bootstrap */
+
+/* ============ 1. Pengaturan warna & gaya dasar ============ */
+:root {
+  --warna-utama: #ff5a1f;      /* oranye khas desain referensi */
+  --warna-utama-muda: #fff0ea; /* oranye pucat untuk badge */
+  --warna-latar: #f6f6f8;
+  --warna-garis: #e9e9ee;
+}
+
+body {
+  background-color: var(--warna-latar);
+  color: #1c1c1e;
+}
+
+/* Tombol oranye (menimpa warna biru bawaan Bootstrap) */
+.btn-luxe {
+  background-color: var(--warna-utama);
+  border-color: var(--warna-utama);
+  color: #fff;
+}
+.btn-luxe:hover {
+  background-color: #e64a12;
+  border-color: #e64a12;
+  color: #fff;
+}
+.btn-outline-luxe {
+  border-color: var(--warna-utama);
+  color: var(--warna-utama);
+}
+.btn-outline-luxe:hover {
+  background-color: var(--warna-utama);
+  color: #fff;
+}
+
+.teks-luxe { color: var(--warna-utama); }
+
+.badge-diskon {
+  background-color: var(--warna-utama-muda);
+  color: var(--warna-utama);
+  font-weight: 500;
+}
+
+/* Kartu putih dengan sudut membulat */
+.kartu {
+  background: #fff;
+  border: 1px solid var(--warna-garis);
+  border-radius: 16px;
+}
+
+.harga-coret {
+  text-decoration: line-through;
+  color: #9a9aa5;
+  font-size: 0.85rem;
+}
+
+/* ============ 2. Kategori ============ */
+.ikon-kategori {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+  background: #fff;
+  border: 1px solid var(--warna-garis);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+}
+
+/* ============ 3. Banner Flash Sale ============ */
+.banner-flash {
+  background: linear-gradient(120deg, #1c1c1e 40%, #4a4a52);
+  color: #fff;
+  border-radius: 20px;
+  min-height: 240px;
+}
+
+/* ============ 4. Gambar produk (pakai emoji sebagai pengganti foto) ============ */
+.gambar-produk {
+  background: var(--warna-latar);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+.gambar-produk.kecil  { width: 90px;  height: 90px;  font-size: 2.5rem; }
+.gambar-produk.sedang { height: 160px; }
+
+/* Pencarian populer */
+.item-populer { font-size: 2rem; }
+
+/* ============ 5. Panel ringkasan keranjang ============ */
+.ringkasan-sticky {
+  position: sticky;
+  top: 90px; /* supaya tidak tertutup navbar */
+}

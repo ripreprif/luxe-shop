@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luxe Shop</title>
+
+  <!-- Bootstrap 5 CSS (lewat CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS kustom kita -->
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ====================================================
+       NAVBAR (menempel di atas)
+       ==================================================== -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+    <div class="container">
+
+      <!-- Logo -->
+      <a class="navbar-brand fw-bold fs-4" href="#">
+        <span class="teks-luxe">Luxe</span> shop
+      </a>
+
+      <!-- Tombol menu untuk layar kecil -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menuUtama">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuUtama">
+
+        <!-- Kolom pencarian di tengah -->
+        <form class="d-flex flex-grow-1 mx-lg-5 my-3 my-lg-0" role="search">
+          <input class="form-control rounded-pill px-4 bg-light"
+                 type="search" placeholder="Find your needed...">
+        </form>
+
+        <!-- Menu kanan -->
+        <ul class="navbar-nav align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#beranda">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#keranjang">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="#populer">Search</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+          <li class="nav-item"><a class="nav-link fs-5" href="#">🔔</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <main class="container py-4" id="beranda">
+
+    <!-- Alamat pengiriman -->
+    <p class="text-secondary small mb-4">
+      <span class="teks-luxe">📍</span> Deliver To
+      <strong class="text-dark">4140 Parker Rd. Allentown, New Mexico 31134</strong>
+    </p>
+
+
+    <!-- ====================================================
+         KATEGORI (8 item, 4 kolom di HP, 8 kolom di laptop)
+         ==================================================== -->
+    <section class="mb-5">
+      <div class="row row-cols-4 row-cols-lg-8 g-3 text-center">
+
+        <div class="col"><div class="ikon-kategori">💄</div><small>Beauty</small></div>
+        <div class="col"><div class="ikon-kategori">🎧</div><small>Accessories</small></div>
+        <div class="col"><div class="ikon-kategori">🍜</div><small>Food &amp; Drink</small></div>
+        <div class="col"><div class="ikon-kategori">📱</div><small>Electronic</small></div>
+        <div class="col"><div class="ikon-kategori">🪑</div><small>Furniture</small></div>
+        <div class="col"><div class="ikon-kategori">🛍️</div><small>Fashion</small></div>
+        <div class="col"><div class="ikon-kategori">❤️</div><small>Health</small></div>
+        <div class="col"><div class="ikon-kategori">📚</div><small>Stationery</small></div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================
+         BANNER FLASH SALE
+         ==================================================== -->
+    <section class="banner-flash d-flex align-items-center p-4 p-lg-5 mb-5">
+      <div>
+        <h2 class="fw-bold display-6">6.6 Flash Sale</h2>
+        <p class="fs-5 mb-4">Cashback Up to 100%</p>
+        <a href="#flash-sale" class="btn btn-luxe px-4">Shop Now</a>
+      </div>
+    </section>
+
+
+    <!-- ====================================================
+         DAFTAR FLASH SALE
+         ==================================================== -->
+    <section class="mb-5" id="flash-sale">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h3 class="h4 mb-0">
+          Flash Sale
+          <small class="text-secondary fs-6 ms-2">Ends in</small>
+          <span class="badge bg-warning-subtle text-dark ms-1"
+                style="background-color: var(--warna-utama) !important; color: #fff !important;">
+            12 : 56 : 32
+          </span>
+        </h3>
+        <a href="#" class="teks-luxe text-decoration-none">See all</a>
+      </div>
+
+      <div class="row g-3">
+
+        <!-- Produk flash sale 1 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">🖥️</div>
+            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <p class="mb-1 small">MacBook Air M2 (2024) 13"</p>
+            <strong>USD $1,099</strong>
+          </div>
+        </div>
+
+        <!-- Produk flash sale 2 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">📱</div>
+            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <p class="mb-1 small">iPad mini Air M2 (2024) 15"</p>
+            <strong>USD $799</strong>
+          </div>
+        </div>
+
+        <!-- Produk flash sale 3 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">⌚</div>
+            <span class="badge badge-diskon mb-2">7% OFF</span>
+            <p class="mb-1 small">Apple Watch Ultra 2</p>
+            <strong>USD $749</strong>
+          </div>
+        </div>
+
+        <!-- Produk flash sale 4 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">🔊</div>
+            <span class="badge badge-diskon mb-2">15% OFF</span>
+            <p class="mb-1 small">Wireless Hokitika Speaker</p>
+            <strong>USD $99</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================
+         KERANJANG (kiri: daftar barang, kanan: ringkasan)
+         ==================================================== -->
+    <section class="mb-5" id="keranjang">
+      <h3 class="h4 mb-3">My Cart</h3>
+
+      <div class="row g-4">
+
+        <!-- ---------- Kolom kiri: daftar barang ---------- -->
+        <div class="col-lg-8">
+
+          <!-- Pilih semua -->
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="pilihSemua">
+            <label class="form-check-label" for="pilihSemua">Select All</label>
+          </div>
+
+          <!-- Barang 1 -->
+          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15.99">
+            <div class="d-flex align-items-center gap-3">
+              <input class="form-check-input pilih-item" type="checkbox">
+              <div class="gambar-produk kecil">⌚</div>
+
+              <div class="flex-grow-1">
+                <small class="text-secondary">Apple Watch Ultra 2 with Ocean Band</small>
+                <div class="fw-semibold">USD $15.99</div>
+                <button class="btn btn-sm p-0 text-danger">❤️</button>
+              </div>
+
+              <!-- Tombol jumlah -->
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-luxe tombol-kurang">−</button>
+                <span class="jumlah fw-semibold">1</span>
+                <button class="btn btn-sm btn-outline-luxe tombol-tambah">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barang 2 -->
+          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15.99">
+            <div class="d-flex align-items-center gap-3">
+              <input class="form-check-input pilih-item" type="checkbox" checked>
+              <div class="gambar-produk kecil">🖥️</div>
+
+              <div class="flex-grow-1">
+                <small class="text-secondary">Gray iMac 6th Generation 11 Inch 2024</small>
+                <div>
+                  <span class="fw-semibold">USD $15.99</span>
+                  <span class="badge badge-diskon ms-2">10% OFF</span>
+                </div>
+                <div class="harga-coret">USD $16.99</div>
+                <button class="btn btn-sm p-0 text-danger">❤️</button>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-luxe tombol-kurang">−</button>
+                <span class="jumlah fw-semibold">1</span>
+                <button class="btn btn-sm btn-outline-luxe tombol-tambah">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barang 3 (punya pilihan varian) -->
+          <div class="kartu p-3 mb-3 item-keranjang" data-harga="9.99">
+            <div class="d-flex align-items-center gap-3">
+              <input class="form-check-input pilih-item" type="checkbox">
+              <div class="gambar-produk kecil">🔊</div>
+
+              <div class="flex-grow-1">
+                <small class="text-secondary">Wireless Hokitika for any purpose</small>
+                <div>
+                  <select class="form-select form-select-sm w-auto my-1">
+                    <option>Orange M</option>
+                    <option>Black M</option>
+                  </select>
+                </div>
+                <div class="fw-semibold">USD $9.99</div>
+                <button class="btn btn-sm p-0 text-danger">❤️</button>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-luxe tombol-kurang">−</button>
+                <span class="jumlah fw-semibold">1</span>
+                <button class="btn btn-sm btn-outline-luxe tombol-tambah">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ---------- Kolom kanan: ringkasan & checkout ---------- -->
+        <div class="col-lg-4">
+          <div class="kartu p-4 ringkasan-sticky">
+            <h4 class="h5 mb-3">Ringkasan</h4>
+
+            <div class="d-flex justify-content-between text-secondary mb-2">
+              <span>Barang dipilih</span>
+              <span id="jumlahDipilih">0</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <span class="text-secondary">Total</span>
+              <strong class="fs-4" id="totalHarga">USD $0.00</strong>
+            </div>
+
+            <button class="btn btn-luxe w-100 py-2">Checkout</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================
+         PENCARIAN POPULER
+         ==================================================== -->
+    <section class="mb-5" id="populer">
+      <h3 class="h4 mb-3">Popular Search</h3>
+
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 d-flex align-items-center gap-3">
+            <span class="item-populer">👟</span> Adidas Shoe
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 d-flex align-items-center gap-3">
+            <span class="item-populer">💺</span> Gaming Chair
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 d-flex align-items-center gap-3">
+            <span class="item-populer">💻</span> MacBook
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 d-flex align-items-center gap-3">
+            <span class="item-populer">⌚</span> Fossil Watch
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================
+         REKOMENDASI UNTUKMU
+         ==================================================== -->
+    <section class="mb-5">
+      <h3 class="h4 mb-3">Recommend For You</h3>
+
+      <div class="row g-3">
+
+        <!-- Rekomendasi 1 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">👟</div>
+            <p class="small mb-1">New Balance 550 Men's sneakers Shoes - Beige</p>
+            <strong class="d-block fs-5">USD $299.00</strong>
+            <small class="text-secondary">⭐ 4.9 · 816 sold</small>
+            <div class="small mt-1"><span class="teks-luxe">📍</span> lakhai, Haboganj</div>
+          </div>
+        </div>
+
+        <!-- Rekomendasi 2 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">📱</div>
+            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <p class="small mb-1">iPhone 14 Pro Max 2024 Black variant</p>
+            <strong class="d-block fs-5">USD $1099.00</strong>
+            <div class="harga-coret">IDR 12.999.</div>
+            <small class="text-secondary">⭐ 4.9 · 816 sold</small>
+            <div class="small mt-1"><span class="teks-luxe">📍</span> lakhai, Haboganj</div>
+          </div>
+        </div>
+
+        <!-- Rekomendasi 3 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">🎧</div>
+            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <p class="small mb-1">Air buds for Men's sneakers - Beige</p>
+            <strong class="d-block fs-5">USD $5.999</strong>
+            <div class="harga-coret">IDR 16.999.</div>
+            <small class="text-secondary">⭐ 4.9 · 816 sold</small>
+          </div>
+        </div>
+
+        <!-- Rekomendasi 4 -->
+        <div class="col-6 col-lg-3">
+          <div class="kartu p-3 h-100">
+            <div class="gambar-produk sedang mb-3">🧥</div>
+            <p class="small mb-1">New Balance 550 Men's sneakers T-shirt - Beige</p>
+            <strong class="d-block fs-5">USD $15.999</strong>
+            <small class="text-secondary">⭐ 4.9 · 816 sold</small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ====================================================
+       FOOTER
+       ==================================================== -->
+  <footer class="bg-white border-top py-4 text-center text-secondary small">
+    © 2026 Luxe Shop. All rights reserved.
+  </footer>
+
+
+  <!-- Bootstrap JS (untuk navbar yang bisa dibuka-tutup di HP) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript kustom kita (hitung total keranjang) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
