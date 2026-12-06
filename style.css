@@ -1,120 +1,104 @@
-/* Luxe Shop - gaya kustom di atas Bootstrap */
+/* ==========================================================
+   Luxe Shop - gaya kustom di atas Bootstrap 5
 
-/* ============ 1. Pengaturan warna & gaya dasar ============ */
+   Prinsip: sebisa mungkin memakai class bawaan Bootstrap
+   (bg-white, border, rounded-4, text-primary, ratio, dll).
+   File ini HANYA berisi hal yang tidak disediakan Bootstrap:
+   warna tema, ukuran bingkai foto, dan efek hover.
+   ========================================================== */
+
+
+/* ============ 1. Warna tema oranye (menimpa warna biru bawaan) ============ */
 :root {
-  --warna-utama: #ff5a1f;      /* oranye khas desain referensi */
-  --warna-utama-muda: #fff0ea; /* oranye pucat untuk badge */
-  --warna-latar: #f6f6f8;
-  --warna-garis: #e9e9ee;
+  --bs-primary: #ff5a1f;
+  --bs-primary-rgb: 255, 90, 31;
+  --bs-primary-bg-subtle: #fff0ea;   /* oranye pucat untuk badge diskon */
+  --bs-link-color: #ff5a1f;
+  --bs-link-hover-color: #e64a12;
 }
 
-body {
-  background-color: var(--warna-latar);
-  color: #1c1c1e;
+/* Tombol utama */
+.btn-primary {
+  --bs-btn-bg: #ff5a1f;
+  --bs-btn-border-color: #ff5a1f;
+  --bs-btn-hover-bg: #e64a12;
+  --bs-btn-hover-border-color: #e64a12;
+  --bs-btn-active-bg: #cc400f;
+  --bs-btn-active-border-color: #cc400f;
+  --bs-btn-disabled-bg: #ff5a1f;
+  --bs-btn-disabled-border-color: #ff5a1f;
 }
 
-/* Tombol oranye (menimpa warna biru bawaan Bootstrap) */
-.btn-luxe {
-  background-color: var(--warna-utama);
-  border-color: var(--warna-utama);
-  color: #fff;
-}
-.btn-luxe:hover {
-  background-color: #e64a12;
-  border-color: #e64a12;
-  color: #fff;
-}
-.btn-outline-luxe {
-  border-color: var(--warna-utama);
-  color: var(--warna-utama);
-}
-.btn-outline-luxe:hover {
-  background-color: var(--warna-utama);
-  color: #fff;
+/* Tombol garis tepi */
+.btn-outline-primary {
+  --bs-btn-color: #ff5a1f;
+  --bs-btn-border-color: #ff5a1f;
+  --bs-btn-hover-bg: #ff5a1f;
+  --bs-btn-hover-border-color: #ff5a1f;
+  --bs-btn-active-bg: #ff5a1f;
+  --bs-btn-active-border-color: #ff5a1f;
+  --bs-btn-disabled-color: #ff5a1f;
+  --bs-btn-disabled-border-color: #ff5a1f;
 }
 
-.teks-luxe { color: var(--warna-utama); }
-
-.badge-diskon {
-  background-color: var(--warna-utama-muda);
-  color: var(--warna-utama);
-  font-weight: 500;
+/* Checkbox & radio ikut oranye saat dipilih */
+.form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
 }
 
-/* Kartu putih dengan sudut membulat */
-.kartu {
-  background: #fff;
-  border: 1px solid var(--warna-garis);
-  border-radius: 16px;
-}
+/* Tab Deskripsi / Spesifikasi */
+.nav-tabs .nav-link        { color: var(--bs-secondary-color); }
+.nav-tabs .nav-link.active { color: var(--bs-primary); font-weight: 600; }
 
-.harga-coret {
-  text-decoration: line-through;
-  color: #9a9aa5;
-  font-size: 0.85rem;
-}
 
-/* ============ 2. Kategori ============ */
-.ikon-kategori {
-  width: 72px;
-  height: 72px;
-  font-size: 2rem;
-  background: #fff;
-  border: 1px solid var(--warna-garis);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 8px;
-}
-
-/* ============ 3. Banner Flash Sale ============ */
-.banner-flash {
-  background: linear-gradient(120deg, #1c1c1e 40%, #4a4a52);
-  color: #fff;
-  border-radius: 20px;
-  min-height: 240px;
-}
-
-/* ============ 4. Gambar produk (pakai emoji sebagai pengganti foto) ============ */
+/* ============ 2. Bingkai foto produk ============ */
 .gambar-produk {
-  background: var(--warna-latar);
-  border-radius: 12px;
-  overflow: hidden;            /* bagian foto yang keluar bingkai dipotong */
+  background-color: var(--bs-tertiary-bg);
+  border-radius: var(--bs-border-radius-lg);
+  overflow: hidden;            /* bagian yang keluar bingkai dipotong */
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 4rem;             /* ukuran emoji (tidak berpengaruh ke foto) */
 }
 
-/* Foto selalu memenuhi bingkai, tanpa peregangan */
+/* Foto selalu memenuhi bingkai tanpa peregangan */
 .gambar-produk img {
   width: 100%;
   height: 100%;
-  object-fit: contain;         /* foto utuh, tidak terpotong. Ganti ke "cover" jika ingin penuh */
-  padding: 8px;                /* jarak tipis antara foto dan tepi bingkai */
+  object-fit: contain;         /* foto utuh. Ganti ke "cover" jika ingin penuh */
+  padding: 8px;
 }
 
 /* Tiga ukuran bingkai (semuanya persegi) */
 .gambar-produk.kecil  { width: 90px; height: 90px; font-size: 2.5rem; }  /* keranjang & checkout */
 .gambar-produk.sedang { width: 100%; aspect-ratio: 1 / 1; }              /* kartu produk */
+.gambar-produk.besar  { width: 100%; aspect-ratio: 1 / 1; font-size: 8rem; }  /* halaman detail */
 
-/* Pencarian populer */
-.item-populer { font-size: 2rem; }
 
-/* ============ 5. Panel ringkasan keranjang ============ */
-.ringkasan-sticky {
-  position: sticky;
-  top: 90px; /* supaya tidak tertutup navbar */
+/* ============ 3. Komponen kecil ============ */
+
+/* Lingkaran ikon kategori (class Bootstrap diatur di HTML, ini hanya ukurannya) */
+.ikon-kategori {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
 }
 
+/* Kartu produk yang bisa diklik: efek saat kursor di atasnya */
+.kartu-produk {
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.kartu-produk:hover {
+  transform: translateY(-4px);
+  border-color: var(--bs-primary) !important;
+  box-shadow: var(--bs-box-shadow);
+}
 
-/* ============ 6. Halaman Checkout ============ */
-
-/* Checkbox & radio ikut warna oranye saat dipilih */
-.form-check-input:checked {
-  background-color: var(--warna-utama);
-  border-color: var(--warna-utama);
+/* Ringkasan keranjang/checkout menempel di bawah navbar saat digulir */
+.ringkasan-sticky {
+  top: 90px;
 }
 
 /* Opsi pengiriman / pembayaran: kotak berubah oranye saat dipilih */
@@ -123,11 +107,11 @@ body {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid var(--warna-garis);
-  border-radius: 12px;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
   cursor: pointer;
 }
 .opsi-pilihan:has(input:checked) {
-  border-color: var(--warna-utama);
-  background-color: var(--warna-utama-muda);
+  border-color: var(--bs-primary);
+  background-color: var(--bs-primary-bg-subtle);
 }

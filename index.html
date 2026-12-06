@@ -12,7 +12,7 @@
   <link href="style.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-body-tertiary">
 
   <!-- ====================================================
        NAVBAR (menempel di atas)
@@ -22,7 +22,7 @@
 
       <!-- Logo -->
       <a class="navbar-brand fw-bold fs-4" href="#">
-        <span class="teks-luxe">Luxe</span> shop
+        <span class="text-primary">Luxe</span> shop
       </a>
 
       <!-- Tombol menu untuk layar kecil -->
@@ -56,7 +56,7 @@
 
     <!-- Alamat pengiriman -->
     <p class="text-secondary small mb-4">
-      <span class="teks-luxe">📍</span> Deliver To
+      <span class="text-primary">📍</span> Deliver To
       <strong class="text-dark">Jl. WR Supratman, No 67, Ciputat, Tangerang Selatan</strong>
     </p>
 
@@ -67,14 +67,14 @@
     <section class="mb-5">
       <div class="row row-cols-4 row-cols-lg-8 g-3 text-center">
 
-        <div class="col"><div class="ikon-kategori">💄</div><small>Beauty</small></div>
-        <div class="col"><div class="ikon-kategori">🎧</div><small>Accessories</small></div>
-        <div class="col"><div class="ikon-kategori">🍜</div><small>Food &amp; Drink</small></div>
-        <div class="col"><div class="ikon-kategori">📱</div><small>Electronic</small></div>
-        <div class="col"><div class="ikon-kategori">🪑</div><small>Furniture</small></div>
-        <div class="col"><div class="ikon-kategori">🛍️</div><small>Fashion</small></div>
-        <div class="col"><div class="ikon-kategori">❤️</div><small>Health</small></div>
-        <div class="col"><div class="ikon-kategori">📚</div><small>Stationery</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">💄</div><small>Beauty</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🎧</div><small>Accessories</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🍜</div><small>Food &amp; Drink</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">📱</div><small>Electronic</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🪑</div><small>Furniture</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🛍️</div><small>Fashion</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">❤️</div><small>Health</small></div>
+        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">📚</div><small>Stationery</small></div>
 
       </div>
     </section>
@@ -83,11 +83,11 @@
     <!-- ====================================================
          BANNER FLASH SALE
          ==================================================== -->
-    <section class="banner-flash d-flex align-items-center p-4 p-lg-5 mb-5">
+    <section class="bg-dark text-white rounded-4 d-flex align-items-center p-4 p-lg-5 mb-5">
       <div>
-        <h2 class="fw-bold display-6">12.12 Flash Sale</h2>
+        <h2 class="fw-bold display-6">6.6 Flash Sale</h2>
         <p class="fs-5 mb-4">Cashback Up to 100%</p>
-        <a href="#flash-sale" class="btn btn-luxe px-4">Shop Now</a>
+        <a href="#flash-sale" class="btn btn-primary px-4">Shop Now</a>
       </div>
     </section>
 
@@ -100,23 +100,24 @@
         <h3 class="h4 mb-0">
           Flash Sale
           <small class="text-secondary fs-6 ms-2">Ends in</small>
-          <span class="badge bg-warning-subtle text-dark ms-1"
-                style="background-color: var(--warna-utama) !important; color: #fff !important;">
+          <span class="badge text-bg-primary ms-1">
             12 : 56 : 32
           </span>
         </h3>
-        <a href="#" class="teks-luxe text-decoration-none">See all</a>
+        <a href="#" class="text-primary text-decoration-none">See all</a>
       </div>
 
       <div class="row g-3">
 
         <!-- Produk flash sale 1 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=macbook-air-m2" class="stretched-link" aria-label="MacBook Air 13 inci M2 (2024)"></a>
             <div class="gambar-produk sedang mb-3">
               <img src="images/macbook_air_13_inci_m2_2024.webp" alt="MacBook Air 13 inci M2 (2024)">
             </div>
-            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <span class="badge bg-primary-subtle text-primary mb-2">10% OFF</span>
             <p class="mb-1 small">MacBook Air 13 inci M2 (2024)</p>
             <strong>Rp 17.600.000</strong>
           </div>
@@ -124,11 +125,13 @@
 
         <!-- Produk flash sale 2 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=ipad-air-m2" class="stretched-link" aria-label="iPad Air M2 (2024)"></a>
             <div class="gambar-produk sedang mb-3">
               <img src="images/ipad_air_m2_2024.avif" alt="iPad Air M2 (2024)">
             </div>
-            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <span class="badge bg-primary-subtle text-primary mb-2">10% OFF</span>
             <p class="mb-1 small">iPad Air M2 (2024)</p>
             <strong>Rp 12.800.000</strong>
           </div>
@@ -136,11 +139,13 @@
 
         <!-- Produk flash sale 3 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=apple-watch-ultra-2" class="stretched-link" aria-label="Apple Watch Ultra 2 Ocean Band"></a>
             <div class="gambar-produk sedang mb-3">
               <img src="images/Apple_Watch_Ultra_2_Titanium_Blue_Ocean_Band_11zon.webp" alt="Apple Watch Ultra 2 Ocean Band">
             </div>
-            <span class="badge badge-diskon mb-2">7% OFF</span>
+            <span class="badge bg-primary-subtle text-primary mb-2">7% OFF</span>
             <p class="mb-1 small">Apple Watch Ultra 2 Ocean Band</p>
             <strong>Rp 12.000.000</strong>
           </div>
@@ -148,11 +153,13 @@
 
         <!-- Produk flash sale 4 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=sony-srs-xb23" class="stretched-link" aria-label="Speaker Sony SRS-XB23"></a>
             <div class="gambar-produk sedang mb-3">
               <img src="images/Speaker_Sony_SRS_XB23.jpg" alt="Speaker Sony SRS-XB23">
             </div>
-            <span class="badge badge-diskon mb-2">15% OFF</span>
+            <span class="badge bg-primary-subtle text-primary mb-2">15% OFF</span>
             <p class="mb-1 small">Speaker Sony SRS-XB23</p>
             <strong>Rp 1.600.000</strong>
           </div>
@@ -180,7 +187,7 @@
           </div>
 
           <!-- Barang 1 -->
-          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Apple Watch Ultra 2 with Ocean Band" data-emoji="⌚">
+          <div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Apple Watch Ultra 2 with Ocean Band" data-emoji="⌚">
             <div class="d-flex align-items-center gap-3">
               <input class="form-check-input pilih-item" type="checkbox">
               <div class="gambar-produk kecil">⌚</div>
@@ -193,15 +200,15 @@
 
               <!-- Tombol jumlah -->
               <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-luxe tombol-kurang">−</button>
+                <button class="btn btn-sm btn-outline-primary tombol-kurang">-</button>
                 <span class="jumlah fw-semibold">1</span>
-                <button class="btn btn-sm btn-outline-luxe tombol-tambah">+</button>
+                <button class="btn btn-sm btn-outline-primary tombol-tambah">+</button>
               </div>
             </div>
           </div>
 
           <!-- Barang 2 -->
-          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Gray iMac 6th Generation 11 Inch 2024" data-emoji="🖥️">
+          <div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Gray iMac 6th Generation 11 Inch 2024" data-emoji="🖥️">
             <div class="d-flex align-items-center gap-3">
               <input class="form-check-input pilih-item" type="checkbox" checked>
               <div class="gambar-produk kecil">🖥️</div>
@@ -210,22 +217,22 @@
                 <small class="text-secondary">Gray iMac 6th Generation 11 Inch 2024</small>
                 <div>
                   <span class="fw-semibold">Rp 15.990.000</span>
-                  <span class="badge badge-diskon ms-2">10% OFF</span>
+                  <span class="badge bg-primary-subtle text-primary ms-2">10% OFF</span>
                 </div>
-                <div class="harga-coret">Rp 17.770.000</div>
+                <div class="text-decoration-line-through text-secondary small">Rp 17.770.000</div>
                 <button class="btn btn-sm p-0 text-danger">❤️</button>
               </div>
 
               <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-luxe tombol-kurang">−</button>
+                <button class="btn btn-sm btn-outline-primary tombol-kurang">−</button>
                 <span class="jumlah fw-semibold">1</span>
-                <button class="btn btn-sm btn-outline-luxe tombol-tambah">+</button>
+                <button class="btn btn-sm btn-outline-primary tombol-tambah">+</button>
               </div>
             </div>
           </div>
 
           <!-- Barang 3 (punya pilihan varian) -->
-          <div class="kartu p-3 mb-3 item-keranjang" data-harga="990000" data-nama="Wireless Hokitika for any purpose" data-emoji="🔊">
+          <div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-harga="990000" data-nama="Wireless Hokitika for any purpose" data-emoji="🔊">
             <div class="d-flex align-items-center gap-3">
               <input class="form-check-input pilih-item" type="checkbox">
               <div class="gambar-produk kecil">🔊</div>
@@ -243,9 +250,9 @@
               </div>
 
               <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-luxe tombol-kurang">−</button>
+                <button class="btn btn-sm btn-outline-primary tombol-kurang">−</button>
                 <span class="jumlah fw-semibold">1</span>
-                <button class="btn btn-sm btn-outline-luxe tombol-tambah">+</button>
+                <button class="btn btn-sm btn-outline-primary tombol-tambah">+</button>
               </div>
             </div>
           </div>
@@ -254,7 +261,7 @@
 
         <!-- ---------- Kolom kanan: ringkasan & checkout ---------- -->
         <div class="col-lg-4">
-          <div class="kartu p-4 ringkasan-sticky">
+          <div class="bg-white border rounded-4 p-4 sticky-top ringkasan-sticky">
             <h4 class="h5 mb-3">Ringkasan</h4>
 
             <div class="d-flex justify-content-between text-secondary mb-2">
@@ -267,7 +274,7 @@
               <strong class="fs-4" id="totalHarga">Rp 0</strong>
             </div>
 
-            <button class="btn btn-luxe w-100 py-2" id="tombolCheckout">Checkout</button>
+            <button class="btn btn-primary w-100 py-2" id="tombolCheckout">Checkout</button>
           </div>
         </div>
 
@@ -283,23 +290,23 @@
 
       <div class="row g-3">
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 d-flex align-items-center gap-3">
-            <span class="item-populer">👟</span> Adidas Shoe
+          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+            <span class="fs-2">👟</span> Adidas Shoe
           </div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 d-flex align-items-center gap-3">
-            <span class="item-populer">💺</span> Gaming Chair
+          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+            <span class="fs-2">💺</span> Gaming Chair
           </div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 d-flex align-items-center gap-3">
-            <span class="item-populer">💻</span> MacBook
+          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+            <span class="fs-2">💻</span> MacBook
           </div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 d-flex align-items-center gap-3">
-            <span class="item-populer">⌚</span> Fossil Watch
+          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+            <span class="fs-2">⌚</span> Fossil Watch
           </div>
         </div>
       </div>
@@ -316,43 +323,51 @@
 
         <!-- Rekomendasi 1 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=new-balance-550" class="stretched-link" aria-label="New Balance 550 Men's sneakers Shoes - Beige"></a>
             <div class="gambar-produk sedang mb-3">👟</div>
             <p class="small mb-1">New Balance 550 Men's sneakers Shoes - Beige</p>
             <strong class="d-block fs-5">Rp 4.800.000</strong>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
-            <div class="small mt-1"><span class="teks-luxe">📍</span> lakhai, Haboganj</div>
+            <div class="small mt-1"><span class="text-primary">📍</span> lakhai, Haboganj</div>
           </div>
         </div>
 
         <!-- Rekomendasi 2 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=iphone-14-pro-max" class="stretched-link" aria-label="iPhone 14 Pro Max 2024 Black variant"></a>
             <div class="gambar-produk sedang mb-3">📱</div>
-            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <span class="badge bg-primary-subtle text-primary mb-2">10% OFF</span>
             <p class="small mb-1">iPhone 14 Pro Max 2024 Black variant</p>
             <strong class="d-block fs-5">Rp 17.600.000</strong>
-            <div class="harga-coret">Rp 19.500.000</div>
+            <div class="text-decoration-line-through text-secondary small">Rp 19.500.000</div>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
-            <div class="small mt-1"><span class="teks-luxe">📍</span> lakhai, Haboganj</div>
+            <div class="small mt-1"><span class="text-primary">📍</span> lakhai, Haboganj</div>
           </div>
         </div>
 
         <!-- Rekomendasi 3 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=air-buds" class="stretched-link" aria-label="Air buds for Men's sneakers - Beige"></a>
             <div class="gambar-produk sedang mb-3">🎧</div>
-            <span class="badge badge-diskon mb-2">10% OFF</span>
+            <span class="badge bg-primary-subtle text-primary mb-2">10% OFF</span>
             <p class="small mb-1">Air buds for Men's sneakers - Beige</p>
             <strong class="d-block fs-5">Rp 599.000</strong>
-            <div class="harga-coret">Rp 665.000</div>
+            <div class="text-decoration-line-through text-secondary small">Rp 665.000</div>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
           </div>
         </div>
 
         <!-- Rekomendasi 4 -->
         <div class="col-6 col-lg-3">
-          <div class="kartu p-3 h-100">
+          <div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">
+            <!-- Link tak terlihat yang membuat seluruh kartu bisa diklik -->
+            <a href="produk.html?id=new-balance-tshirt" class="stretched-link" aria-label="New Balance 550 Men's sneakers T-shirt - Beige"></a>
             <div class="gambar-produk sedang mb-3">🧥</div>
             <p class="small mb-1">New Balance 550 Men's sneakers T-shirt - Beige</p>
             <strong class="d-block fs-5">Rp 259.000</strong>
