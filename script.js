@@ -1,5 +1,10 @@
 // Luxe Shop - logika keranjang belanja
 
+// Ubah angka jadi tulisan rupiah, contoh: 15990000 -> "Rp 15.990.000"
+function formatRupiah(angka) {
+  return 'Rp ' + angka.toLocaleString('id-ID');
+}
+
 // Ambil semua elemen yang dibutuhkan
 const semuaItem      = document.querySelectorAll('.item-keranjang');
 const checkboxSemua  = document.getElementById('pilihSemua');
@@ -14,14 +19,14 @@ function hitungTotal() {
   semuaItem.forEach(function (item) {
     const dicentang = item.querySelector('.pilih-item').checked;
     if (dicentang) {
-      const harga  = parseFloat(item.dataset.harga);
+      const harga  = parseInt(item.dataset.harga);
       const jumlah = parseInt(item.querySelector('.jumlah').textContent);
       total += harga * jumlah;
       jumlahBarang += jumlah;
     }
   });
 
-  teksTotal.textContent  = 'USD $' + total.toFixed(2);
+  teksTotal.textContent  = formatRupiah(total);
   teksJumlah.textContent = jumlahBarang;
 }
 
@@ -58,3 +63,59 @@ checkboxSemua.addEventListener('change', function () {
 
 // Hitung sekali saat halaman pertama dibuka
 hitungTotal();
+
+
+// ============ Tombol Checkout ============
+// Simpan barang yang dicentang ke localStorage, lalu pindah ke halaman checkout
+document.getElementById('tombolCheckout').addEventListener('click', function () {
+  const barangDipilih = [];
+
+  semuaItem.forEach(function (item) {
+    if (item.querySelector('.pilih-item').checked) {
+      barangDipilih.push({
+        nama:   item.dataset.nama,
+        emoji:  item.dataset.emoji,
+        harga:  parseInt(item.dataset.harga),
+        jumlah: parseInt(item.querySelector('.jumlah').textContent)
+      });
+    }
+  });
+
+  if (barangDipilih.length === 0) {
+    alert('Pilih minimal satu barang dulu.');
+    return;
+  }
+
+  localStorage.setItem('barangCheckout', JSON.stringify(barangDipilih));
+  window.location.href = 'checkout.html';
+});
+
+
+// ============ Tampilkan / sembunyikan Keranjang & Rekomendasi ============
+// Di awal keduanya tersembunyi. Baru muncul saat menu "Cart" diklik.
+const areaKeranjang   = document.getElementById('keranjang');
+const areaRekomendasi = document.getElementById('rekomendasi');
+
+function tampilkanKeranjang() {
+  areaKeranjang.classList.remove('d-none');
+  areaRekomendasi.classList.remove('d-none');
+}
+
+function sembunyikanKeranjang() {
+  areaKeranjang.classList.add('d-none');
+  areaRekomendasi.classList.add('d-none');
+}
+
+// Menu "Cart" di navbar -> tampilkan
+document.querySelector('.navbar a[href="#keranjang"]')
+  .addEventListener('click', tampilkanKeranjang);
+
+// Menu "Home" di navbar -> sembunyikan lagi
+document.querySelector('.navbar a[href="#beranda"]')
+  .addEventListener('click', sembunyikanKeranjang);
+
+// Jika halaman dibuka dengan alamat index.html#keranjang
+// (misalnya dari tombol "Kembali ke keranjang" di halaman checkout)
+if (window.location.hash === '#keranjang') {
+  tampilkanKeranjang();
+}

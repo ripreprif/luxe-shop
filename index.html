@@ -116,7 +116,7 @@
             <div class="gambar-produk sedang mb-3">🖥️</div>
             <span class="badge badge-diskon mb-2">10% OFF</span>
             <p class="mb-1 small">MacBook Air M2 (2024) 13"</p>
-            <strong>USD $1,099</strong>
+            <strong>Rp 17.600.000</strong>
           </div>
         </div>
 
@@ -126,7 +126,7 @@
             <div class="gambar-produk sedang mb-3">📱</div>
             <span class="badge badge-diskon mb-2">10% OFF</span>
             <p class="mb-1 small">iPad mini Air M2 (2024) 15"</p>
-            <strong>USD $799</strong>
+            <strong>Rp 12.800.000</strong>
           </div>
         </div>
 
@@ -136,7 +136,7 @@
             <div class="gambar-produk sedang mb-3">⌚</div>
             <span class="badge badge-diskon mb-2">7% OFF</span>
             <p class="mb-1 small">Apple Watch Ultra 2</p>
-            <strong>USD $749</strong>
+            <strong>Rp 12.000.000</strong>
           </div>
         </div>
 
@@ -146,7 +146,7 @@
             <div class="gambar-produk sedang mb-3">🔊</div>
             <span class="badge badge-diskon mb-2">15% OFF</span>
             <p class="mb-1 small">Wireless Hokitika Speaker</p>
-            <strong>USD $99</strong>
+            <strong>Rp 1.600.000</strong>
           </div>
         </div>
 
@@ -157,7 +157,7 @@
     <!-- ====================================================
          KERANJANG (kiri: daftar barang, kanan: ringkasan)
          ==================================================== -->
-    <section class="mb-5" id="keranjang">
+    <section class="mb-5 d-none" id="keranjang">
       <h3 class="h4 mb-3">My Cart</h3>
 
       <div class="row g-4">
@@ -172,14 +172,14 @@
           </div>
 
           <!-- Barang 1 -->
-          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15.99">
+          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Apple Watch Ultra 2 with Ocean Band" data-emoji="⌚">
             <div class="d-flex align-items-center gap-3">
               <input class="form-check-input pilih-item" type="checkbox">
               <div class="gambar-produk kecil">⌚</div>
 
               <div class="flex-grow-1">
                 <small class="text-secondary">Apple Watch Ultra 2 with Ocean Band</small>
-                <div class="fw-semibold">USD $15.99</div>
+                <div class="fw-semibold">Rp 15.990.000</div>
                 <button class="btn btn-sm p-0 text-danger">❤️</button>
               </div>
 
@@ -193,7 +193,7 @@
           </div>
 
           <!-- Barang 2 -->
-          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15.99">
+          <div class="kartu p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Gray iMac 6th Generation 11 Inch 2024" data-emoji="🖥️">
             <div class="d-flex align-items-center gap-3">
               <input class="form-check-input pilih-item" type="checkbox" checked>
               <div class="gambar-produk kecil">🖥️</div>
@@ -201,10 +201,10 @@
               <div class="flex-grow-1">
                 <small class="text-secondary">Gray iMac 6th Generation 11 Inch 2024</small>
                 <div>
-                  <span class="fw-semibold">USD $15.99</span>
+                  <span class="fw-semibold">Rp 15.990.000</span>
                   <span class="badge badge-diskon ms-2">10% OFF</span>
                 </div>
-                <div class="harga-coret">USD $16.99</div>
+                <div class="harga-coret">Rp 17.770.000</div>
                 <button class="btn btn-sm p-0 text-danger">❤️</button>
               </div>
 
@@ -217,7 +217,7 @@
           </div>
 
           <!-- Barang 3 (punya pilihan varian) -->
-          <div class="kartu p-3 mb-3 item-keranjang" data-harga="9.99">
+          <div class="kartu p-3 mb-3 item-keranjang" data-harga="990000" data-nama="Wireless Hokitika for any purpose" data-emoji="🔊">
             <div class="d-flex align-items-center gap-3">
               <input class="form-check-input pilih-item" type="checkbox">
               <div class="gambar-produk kecil">🔊</div>
@@ -230,7 +230,7 @@
                     <option>Black M</option>
                   </select>
                 </div>
-                <div class="fw-semibold">USD $9.99</div>
+                <div class="fw-semibold">Rp 990.000</div>
                 <button class="btn btn-sm p-0 text-danger">❤️</button>
               </div>
 
@@ -256,10 +256,10 @@
             <hr>
             <div class="d-flex justify-content-between align-items-center mb-4">
               <span class="text-secondary">Total</span>
-              <strong class="fs-4" id="totalHarga">USD $0.00</strong>
+              <strong class="fs-4" id="totalHarga">Rp 0</strong>
             </div>
 
-            <button class="btn btn-luxe w-100 py-2">Checkout</button>
+            <button class="btn btn-luxe w-100 py-2" id="tombolCheckout">Checkout</button>
           </div>
         </div>
 
@@ -301,7 +301,7 @@
     <!-- ====================================================
          REKOMENDASI UNTUKMU
          ==================================================== -->
-    <section class="mb-5">
+    <section class="mb-5 d-none" id="rekomendasi">
       <h3 class="h4 mb-3">Recommend For You</h3>
 
       <div class="row g-3">
@@ -311,7 +311,7 @@
           <div class="kartu p-3 h-100">
             <div class="gambar-produk sedang mb-3">👟</div>
             <p class="small mb-1">New Balance 550 Men's sneakers Shoes - Beige</p>
-            <strong class="d-block fs-5">USD $299.00</strong>
+            <strong class="d-block fs-5">Rp 4.800.000</strong>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
             <div class="small mt-1"><span class="teks-luxe">📍</span> lakhai, Haboganj</div>
           </div>
@@ -323,8 +323,8 @@
             <div class="gambar-produk sedang mb-3">📱</div>
             <span class="badge badge-diskon mb-2">10% OFF</span>
             <p class="small mb-1">iPhone 14 Pro Max 2024 Black variant</p>
-            <strong class="d-block fs-5">USD $1099.00</strong>
-            <div class="harga-coret">IDR 12.999.</div>
+            <strong class="d-block fs-5">Rp 17.600.000</strong>
+            <div class="harga-coret">Rp 19.500.000</div>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
             <div class="small mt-1"><span class="teks-luxe">📍</span> lakhai, Haboganj</div>
           </div>
@@ -336,8 +336,8 @@
             <div class="gambar-produk sedang mb-3">🎧</div>
             <span class="badge badge-diskon mb-2">10% OFF</span>
             <p class="small mb-1">Air buds for Men's sneakers - Beige</p>
-            <strong class="d-block fs-5">USD $5.999</strong>
-            <div class="harga-coret">IDR 16.999.</div>
+            <strong class="d-block fs-5">Rp 599.000</strong>
+            <div class="harga-coret">Rp 665.000</div>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
           </div>
         </div>
@@ -347,7 +347,7 @@
           <div class="kartu p-3 h-100">
             <div class="gambar-produk sedang mb-3">🧥</div>
             <p class="small mb-1">New Balance 550 Men's sneakers T-shirt - Beige</p>
-            <strong class="d-block fs-5">USD $15.999</strong>
+            <strong class="d-block fs-5">Rp 259.000</strong>
             <small class="text-secondary">⭐ 4.9 · 816 sold</small>
           </div>
         </div>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - Luxe Shop</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ====================================================
+       NAVBAR sederhana (tanpa menu, supaya fokus ke checkout)
+       ==================================================== -->
+  <nav class="navbar bg-white border-bottom py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="index.html">
+        <span class="teks-luxe">Luxe</span> shop
+      </a>
+      <span class="fw-semibold">Checkout</span>
+      <a href="index.html#keranjang" class="btn btn-outline-luxe btn-sm">← Kembali ke keranjang</a>
+    </div>
+  </nav>
+
+
+  <main class="container py-4">
+
+    <!-- Tampil jika belum ada barang yang dipilih -->
+    <section id="keranjangKosong" class="kartu p-5 text-center d-none">
+      <div class="display-1">🛒</div>
+      <h2 class="h4 mt-3">Belum ada barang yang dipilih</h2>
+      <p class="text-secondary">Pilih barang di keranjang dulu, lalu klik Checkout.</p>
+      <a href="index.html#keranjang" class="btn btn-luxe px-4">Ke keranjang</a>
+    </section>
+
+
+    <!-- Tampil jika ada barang -->
+    <div class="row g-4" id="areaCheckout">
+
+      <!-- ---------- Kolom kiri: data pesanan ---------- -->
+      <div class="col-lg-8">
+
+        <!-- 1. Alamat pengiriman -->
+        <section class="kartu p-4 mb-3">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h2 class="h5 mb-2">Alamat pengiriman</h2>
+              <p class="mb-0">
+                <span class="teks-luxe">📍</span>
+                <strong>Didin</strong><br>
+                4140 Parker Rd. Allentown, New Mexico 31134
+              </p>
+            </div>
+            <a href="#" class="teks-luxe text-decoration-none">Ubah</a>
+          </div>
+        </section>
+
+        <!-- 2. Barang pesanan (diisi otomatis oleh checkout.js) -->
+        <section class="kartu p-4 mb-3">
+          <h2 class="h5 mb-3">Barang pesanan</h2>
+          <div id="daftarBarang"></div>
+        </section>
+
+        <!-- 3. Metode pengiriman -->
+        <section class="kartu p-4 mb-3">
+          <h2 class="h5 mb-3">Metode pengiriman</h2>
+
+          <label class="opsi-pilihan mb-2">
+            <input class="form-check-input mt-0" type="radio" name="pengiriman" value="20000" checked>
+            <span class="flex-grow-1">
+              <strong>Reguler</strong><br>
+              <small class="text-secondary">Tiba dalam 3–5 hari</small>
+            </span>
+            <strong>Rp 20.000</strong>
+          </label>
+
+          <label class="opsi-pilihan">
+            <input class="form-check-input mt-0" type="radio" name="pengiriman" value="50000">
+            <span class="flex-grow-1">
+              <strong>Express</strong><br>
+              <small class="text-secondary">Tiba dalam 1–2 hari</small>
+            </span>
+            <strong>Rp 50.000</strong>
+          </label>
+        </section>
+
+        <!-- 4. Metode pembayaran -->
+        <section class="kartu p-4 mb-3">
+          <h2 class="h5 mb-3">Metode pembayaran</h2>
+
+          <label class="opsi-pilihan mb-2">
+            <input class="form-check-input mt-0" type="radio" name="pembayaran" checked>
+            <span class="fs-4">💳</span>
+            <span class="flex-grow-1">Kartu kredit / debit</span>
+          </label>
+
+          <label class="opsi-pilihan mb-2">
+            <input class="form-check-input mt-0" type="radio" name="pembayaran">
+            <span class="fs-4">🏦</span>
+            <span class="flex-grow-1">Transfer bank</span>
+          </label>
+
+          <label class="opsi-pilihan mb-2">
+            <input class="form-check-input mt-0" type="radio" name="pembayaran">
+            <span class="fs-4">📲</span>
+            <span class="flex-grow-1">E-wallet</span>
+          </label>
+
+          <label class="opsi-pilihan">
+            <input class="form-check-input mt-0" type="radio" name="pembayaran">
+            <span class="fs-4">💵</span>
+            <span class="flex-grow-1">Bayar di tempat (COD)</span>
+          </label>
+        </section>
+
+        <!-- 5. Catatan -->
+        <section class="kartu p-4">
+          <h2 class="h5 mb-3">Catatan untuk penjual</h2>
+          <textarea class="form-control" rows="2" placeholder="Contoh: tolong dibungkus kado"></textarea>
+        </section>
+
+      </div>
+
+
+      <!-- ---------- Kolom kanan: ringkasan pembayaran ---------- -->
+      <div class="col-lg-4">
+        <div class="kartu p-4 ringkasan-sticky">
+          <h2 class="h5 mb-3">Ringkasan pembayaran</h2>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-secondary">Subtotal barang</span>
+            <span id="subtotal">Rp 0</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-secondary">Ongkos kirim</span>
+            <span id="ongkir">Rp 20.000</span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <strong>Total bayar</strong>
+            <strong class="fs-4 teks-luxe" id="totalBayar">Rp 0</strong>
+          </div>
+
+          <button class="btn btn-luxe w-100 py-2" id="tombolPesan">Buat pesanan</button>
+          <p class="text-secondary small text-center mt-3 mb-0">
+            Dengan membuat pesanan, kamu menyetujui syarat &amp; ketentuan Luxe Shop.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ====================================================
+       POPUP PESANAN BERHASIL (modal Bootstrap)
+       ==================================================== -->
+  <div class="modal fade" id="modalBerhasil" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-4" style="border-radius: 20px;">
+        <div class="display-1">🎉</div>
+        <h2 class="h4 mt-2">Pesanan berhasil dibuat!</h2>
+        <p class="text-secondary">Terima kasih sudah belanja di Luxe Shop. Pesananmu sedang diproses.</p>
+        <a href="index.html" class="btn btn-luxe px-4">Kembali belanja</a>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

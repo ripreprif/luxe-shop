@@ -96,3 +96,27 @@ body {
   position: sticky;
   top: 90px; /* supaya tidak tertutup navbar */
 }
+
+
+/* ============ 6. Halaman Checkout ============ */
+
+/* Checkbox & radio ikut warna oranye saat dipilih */
+.form-check-input:checked {
+  background-color: var(--warna-utama);
+  border-color: var(--warna-utama);
+}
+
+/* Opsi pengiriman / pembayaran: kotak berubah oranye saat dipilih */
+.opsi-pilihan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--warna-garis);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.opsi-pilihan:has(input:checked) {
+  border-color: var(--warna-utama);
+  background-color: var(--warna-utama-muda);
+}
