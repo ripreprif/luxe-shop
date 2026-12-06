@@ -10,10 +10,7 @@ const teksSubtotal    = document.getElementById('subtotal');
 const teksOngkir      = document.getElementById('ongkir');
 const teksTotalBayar  = document.getElementById('totalBayar');
 
-// Ubah angka jadi tulisan rupiah, contoh: 15990000 -> "Rp 15.990.000"
-function formatHarga(angka) {
-  return 'Rp ' + angka.toLocaleString('id-ID');
-}
+// (formatRupiah() ada di keranjang.js)
 
 // ============ 2. Jika kosong, tampilkan pesan kosong ============
 if (barangCheckout.length === 0) {
@@ -38,9 +35,9 @@ barangCheckout.forEach(function (barang) {
       <div class="gambar-produk kecil">${tampilanGambar}</div>
       <div class="flex-grow-1">
         <div>${barang.nama}</div>
-        <small class="text-secondary">${formatHarga(barang.harga)} × ${barang.jumlah}</small>
+        <small class="text-secondary">${formatRupiah(barang.harga)} × ${barang.jumlah}</small>
       </div>
-      <strong>${formatHarga(totalBarang)}</strong>
+      <strong>${formatRupiah(totalBarang)}</strong>
     </div>
   `;
 });
@@ -50,9 +47,9 @@ function hitungTotal() {
   const pilihanKirim = document.querySelector('input[name="pengiriman"]:checked');
   const ongkir = parseInt(pilihanKirim.value);
 
-  teksSubtotal.textContent   = formatHarga(subtotal);
-  teksOngkir.textContent     = formatHarga(ongkir);
-  teksTotalBayar.textContent = formatHarga(subtotal + ongkir);
+  teksSubtotal.textContent   = formatRupiah(subtotal);
+  teksOngkir.textContent     = formatRupiah(ongkir);
+  teksTotalBayar.textContent = formatRupiah(subtotal + ongkir);
 }
 
 // Hitung ulang setiap kali metode pengiriman diganti
@@ -64,6 +61,12 @@ hitungTotal();
 
 // ============ 5. Tombol "Buat pesanan" ============
 document.getElementById('tombolPesan').addEventListener('click', function () {
-  localStorage.removeItem('barangCheckout');   // keranjang dikosongkan
+  // Jika barang berasal dari keranjang, hapus barang itu dari keranjang
+  if (localStorage.getItem('sumberCheckout') === 'keranjang') {
+    hapusItemSetelahDibeli(barangCheckout.map(function (barang) { return barang.id; }));
+  }
+
+  localStorage.removeItem('barangCheckout');
+  localStorage.removeItem('sumberCheckout');
   new bootstrap.Modal(document.getElementById('modalBerhasil')).show();
 });

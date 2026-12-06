@@ -2,19 +2,7 @@
 // Data produk diambil dari data-produk.js, produk dipilih lewat alamat: produk.html?id=...
 
 // ============ 1. Fungsi bantu ============
-
-// Ubah angka jadi tulisan rupiah, contoh: 15990000 -> "Rp 15.990.000"
-function formatRupiah(angka) {
-  return 'Rp ' + angka.toLocaleString('id-ID');
-}
-
-// Foto jika ada, kalau tidak ada pakai emoji
-function buatGambar(produk) {
-  if (produk.gambar) {
-    return `<img src="${produk.gambar}" alt="${produk.nama}">`;
-  }
-  return produk.emoji;
-}
+// (formatRupiah() dan buatGambar() ada di keranjang.js)
 
 // Video: bisa file sendiri (.mp4) atau embed YouTube. Kosong = pesan "belum tersedia".
 // Class "ratio ratio-16x9" dari Bootstrap menjaga video tetap berbentuk 16:9 di semua layar.
@@ -133,6 +121,7 @@ document.getElementById('tombolKurang').addEventListener('click', function () {
 // Simpan produk ke localStorage (format sama dengan keranjang), lalu buka checkout
 document.getElementById('tombolBeli').addEventListener('click', function () {
   const barangCheckout = [{
+    id:     produk.id,
     nama:   produk.nama,
     emoji:  produk.emoji,
     gambar: produk.gambar,
@@ -141,7 +130,17 @@ document.getElementById('tombolBeli').addEventListener('click', function () {
   }];
 
   localStorage.setItem('barangCheckout', JSON.stringify(barangCheckout));
+  localStorage.setItem('sumberCheckout', 'langsung');
   window.location.href = 'checkout.html';
+});
+
+// ============ 5b. Tombol "Tambah ke keranjang" ============
+document.getElementById('tombolKeranjang').addEventListener('click', function () {
+  tambahKeKeranjang(produk.id, jumlah);
+
+  // Tampilkan notifikasi Bootstrap
+  const toast = document.getElementById('toastKeranjang');
+  bootstrap.Toast.getOrCreateInstance(toast).show();
 });
 
 // ============ 6. Produk lainnya (maksimal 4, selain produk ini) ============

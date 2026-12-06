@@ -42,10 +42,10 @@
         <!-- Menu kanan -->
         <ul class="navbar-nav align-items-lg-center gap-lg-3">
           <li class="nav-item"><a class="nav-link fw-semibold" href="#beranda">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#keranjang">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="#keranjang">Cart <span class="badge text-bg-primary rounded-pill d-none" id="badgeKeranjang">0</span></a></li>
           <li class="nav-item"><a class="nav-link" href="#populer">Search</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Notifikasi</a></li>
+          <li class="nav-item"><a class="nav-link fs-5" href="#">🔔</a></li>
         </ul>
       </div>
     </div>
@@ -57,7 +57,7 @@
     <!-- Alamat pengiriman -->
     <p class="text-secondary small mb-4">
       <span class="text-primary">📍</span> Deliver To
-      <strong class="text-dark">Jl. WR Supratman, No 67, Ciputat, Tangerang Selatan</strong>
+      <strong class="text-dark">4140 Parker Rd. Allentown, New Mexico 31134</strong>
     </p>
 
 
@@ -65,16 +65,16 @@
          KATEGORI (8 item, 4 kolom di HP, 8 kolom di laptop)
          ==================================================== -->
     <section class="mb-5">
-      <div class="row row-cols-4 row-cols-lg-8 g-3 text-center">
+      <div class="row g-3 text-center">
 
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">💄</div><small>Beauty</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🎧</div><small>Accessories</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🍜</div><small>Food &amp; Drink</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">📱</div><small>Electronic</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🪑</div><small>Furniture</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🛍️</div><small>Fashion</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">❤️</div><small>Health</small></div>
-        <div class="col"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">📚</div><small>Stationery</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">💄</div><small>Beauty</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🎧</div><small>Accessories</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🍜</div><small>Food &amp; Drink</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">📱</div><small>Electronic</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🪑</div><small>Furniture</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">🛍️</div><small>Fashion</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">❤️</div><small>Health</small></div>
+        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2">📚</div><small>Stationery</small></div>
 
       </div>
     </section>
@@ -186,75 +186,16 @@
             <label class="form-check-label" for="pilihSemua">Select All</label>
           </div>
 
-          <!-- Barang 1 -->
-          <div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Apple Watch Ultra 2 with Ocean Band" data-emoji="⌚">
-            <div class="d-flex align-items-center gap-3">
-              <input class="form-check-input pilih-item" type="checkbox">
-              <div class="gambar-produk kecil">⌚</div>
+          <!-- Daftar barang (diisi otomatis oleh script.js dari keranjang di localStorage) -->
+          <div id="daftarKeranjang"></div>
 
-              <div class="flex-grow-1">
-                <small class="text-secondary">Apple Watch Ultra 2 with Ocean Band</small>
-                <div class="fw-semibold">Rp 15.990.000</div>
-                <button class="btn btn-sm p-0 text-danger">❤️</button>
-              </div>
-
-              <!-- Tombol jumlah -->
-              <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-primary tombol-kurang">-</button>
-                <span class="jumlah fw-semibold">1</span>
-                <button class="btn btn-sm btn-outline-primary tombol-tambah">+</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Barang 2 -->
-          <div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-harga="15990000" data-nama="Gray iMac 6th Generation 11 Inch 2024" data-emoji="🖥️">
-            <div class="d-flex align-items-center gap-3">
-              <input class="form-check-input pilih-item" type="checkbox" checked>
-              <div class="gambar-produk kecil">🖥️</div>
-
-              <div class="flex-grow-1">
-                <small class="text-secondary">Gray iMac 6th Generation 11 Inch 2024</small>
-                <div>
-                  <span class="fw-semibold">Rp 15.990.000</span>
-                  <span class="badge bg-primary-subtle text-primary ms-2">10% OFF</span>
-                </div>
-                <div class="text-decoration-line-through text-secondary small">Rp 17.770.000</div>
-                <button class="btn btn-sm p-0 text-danger">❤️</button>
-              </div>
-
-              <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-primary tombol-kurang">−</button>
-                <span class="jumlah fw-semibold">1</span>
-                <button class="btn btn-sm btn-outline-primary tombol-tambah">+</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Barang 3 (punya pilihan varian) -->
-          <div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-harga="990000" data-nama="Wireless Hokitika for any purpose" data-emoji="🔊">
-            <div class="d-flex align-items-center gap-3">
-              <input class="form-check-input pilih-item" type="checkbox">
-              <div class="gambar-produk kecil">🔊</div>
-
-              <div class="flex-grow-1">
-                <small class="text-secondary">Wireless Hokitika for any purpose</small>
-                <div>
-                  <select class="form-select form-select-sm w-auto my-1">
-                    <option>Orange M</option>
-                    <option>Black M</option>
-                  </select>
-                </div>
-                <div class="fw-semibold">Rp 990.000</div>
-                <button class="btn btn-sm p-0 text-danger">❤️</button>
-              </div>
-
-              <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-primary tombol-kurang">−</button>
-                <span class="jumlah fw-semibold">1</span>
-                <button class="btn btn-sm btn-outline-primary tombol-tambah">+</button>
-              </div>
-            </div>
+          <!-- Pesan jika keranjang kosong -->
+          <div class="bg-white border rounded-4 p-5 text-center d-none" id="keranjangKosong">
+            <div class="display-1">🛒</div>
+            <h4 class="h5 mt-3">Keranjang masih kosong</h4>
+            <p class="text-secondary mb-0">
+              Buka salah satu produk, lalu klik "Tambah ke keranjang".
+            </p>
           </div>
 
         </div>
@@ -393,6 +334,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- JavaScript kustom kita (hitung total keranjang) -->
+  <script src="data-produk.js"></script>
+  <script src="keranjang.js"></script>
   <script src="script.js"></script>
 
 </body>

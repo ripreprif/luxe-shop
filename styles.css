@@ -8,6 +8,12 @@
    ========================================================== */
 
 
+/* Saat menu/tautan #bagian diklik, beri jarak agar judul tidak tertutup navbar yang menempel */
+html {
+  scroll-padding-top: 90px;
+}
+
+
 /* ============ 1. Warna tema oranye (menimpa warna biru bawaan) ============ */
 :root {
   --bs-primary: #ff5a1f;
