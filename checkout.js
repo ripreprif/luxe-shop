@@ -26,11 +26,16 @@ let subtotal = 0;
 
 barangCheckout.forEach(function (barang) {
   const totalBarang = barang.harga * barang.jumlah;
+
+  // Pakai foto jika ada, kalau tidak pakai emoji
+  const tampilanGambar = barang.gambar
+    ? `<img src="${barang.gambar}" alt="${barang.nama}">`
+    : barang.emoji;
   subtotal += totalBarang;
 
   daftarBarang.innerHTML += `
     <div class="d-flex align-items-center gap-3 mb-3">
-      <div class="gambar-produk kecil">${barang.emoji}</div>
+      <div class="gambar-produk kecil">${tampilanGambar}</div>
       <div class="flex-grow-1">
         <div>${barang.nama}</div>
         <small class="text-secondary">${formatHarga(barang.harga)} × ${barang.jumlah}</small>

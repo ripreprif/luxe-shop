@@ -80,13 +80,24 @@ body {
 .gambar-produk {
   background: var(--warna-latar);
   border-radius: 12px;
+  overflow: hidden;            /* bagian foto yang keluar bingkai dipotong */
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 4rem;
+  font-size: 4rem;             /* ukuran emoji (tidak berpengaruh ke foto) */
 }
-.gambar-produk.kecil  { width: 90px;  height: 90px;  font-size: 2.5rem; }
-.gambar-produk.sedang { height: 160px; }
+
+/* Foto selalu memenuhi bingkai, tanpa peregangan */
+.gambar-produk img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;         /* foto utuh, tidak terpotong. Ganti ke "cover" jika ingin penuh */
+  padding: 8px;                /* jarak tipis antara foto dan tepi bingkai */
+}
+
+/* Tiga ukuran bingkai (semuanya persegi) */
+.gambar-produk.kecil  { width: 90px; height: 90px; font-size: 2.5rem; }  /* keranjang & checkout */
+.gambar-produk.sedang { width: 100%; aspect-ratio: 1 / 1; }              /* kartu produk */
 
 /* Pencarian populer */
 .item-populer { font-size: 2rem; }

@@ -75,6 +75,7 @@ document.getElementById('tombolCheckout').addEventListener('click', function () 
       barangDipilih.push({
         nama:   item.dataset.nama,
         emoji:  item.dataset.emoji,
+        gambar: item.dataset.gambar,   // alamat foto (boleh kosong)
         harga:  parseInt(item.dataset.harga),
         jumlah: parseInt(item.querySelector('.jumlah').textContent)
       });
