@@ -1,123 +1,229 @@
 /* ==========================================================
    Luxe Shop - gaya kustom di atas Bootstrap 5
 
-   Prinsip: sebisa mungkin memakai class bawaan Bootstrap
-   (bg-white, border, rounded-4, text-primary, ratio, dll).
-   File ini HANYA berisi hal yang tidak disediakan Bootstrap:
-   warna tema, ukuran bingkai foto, dan efek hover.
+   Prinsip: maksimalkan utility class Bootstrap 5.
+   File ini mengatur token warna tema ber-kontras tinggi (WCAG AA),
+   proporsi bingkai media, tipografi kartu, dan penyempurnaan responsif.
    ========================================================== */
 
-
-/* Saat menu/tautan #bagian diklik, beri jarak agar judul tidak tertutup navbar yang menempel */
 html {
   scroll-padding-top: 90px;
 }
 
+body {
+  overflow-x: clip;
+}
 
-/* ============ 1. Warna tema oranye (menimpa warna biru bawaan) ============ */
+
+/* ============ 1. Warna tema oranye ber-kontras WCAG AA (>= 4.5:1) ============ */
 :root {
-  --bs-primary: #ff5a1f;
-  --bs-primary-rgb: 255, 90, 31;
-  --bs-primary-bg-subtle: #fff0ea;   /* oranye pucat untuk badge diskon */
-  --bs-link-color: #ff5a1f;
-  --bs-link-hover-color: #e64a12;
+  --bs-primary: #c2410c;
+  --bs-primary-rgb: 194, 65, 12;
+  --bs-primary-bg-subtle: #fff4ed;
+  --bs-primary-border-subtle: #fed7aa;
+  --bs-primary-text-emphasis: #9a3412;
+  --bs-link-color: #c2410c;
+  --bs-link-color-rgb: 194, 65, 12;
+  --bs-link-hover-color: #9a3412;
+  --bs-link-hover-color-rgb: 154, 52, 18;
 }
 
-/* Tombol utama */
 .btn-primary {
-  --bs-btn-bg: #ff5a1f;
-  --bs-btn-border-color: #ff5a1f;
-  --bs-btn-hover-bg: #e64a12;
-  --bs-btn-hover-border-color: #e64a12;
-  --bs-btn-active-bg: #cc400f;
-  --bs-btn-active-border-color: #cc400f;
-  --bs-btn-disabled-bg: #ff5a1f;
-  --bs-btn-disabled-border-color: #ff5a1f;
+  --bs-btn-bg: #c2410c;
+  --bs-btn-border-color: #c2410c;
+  --bs-btn-hover-bg: #9a3412;
+  --bs-btn-hover-border-color: #9a3412;
+  --bs-btn-active-bg: #7c2d12;
+  --bs-btn-active-border-color: #7c2d12;
+  --bs-btn-disabled-bg: #c2410c;
+  --bs-btn-disabled-border-color: #c2410c;
 }
 
-/* Tombol garis tepi */
 .btn-outline-primary {
-  --bs-btn-color: #ff5a1f;
-  --bs-btn-border-color: #ff5a1f;
-  --bs-btn-hover-bg: #ff5a1f;
-  --bs-btn-hover-border-color: #ff5a1f;
-  --bs-btn-active-bg: #ff5a1f;
-  --bs-btn-active-border-color: #ff5a1f;
-  --bs-btn-disabled-color: #ff5a1f;
-  --bs-btn-disabled-border-color: #ff5a1f;
+  --bs-btn-color: #c2410c;
+  --bs-btn-border-color: #c2410c;
+  --bs-btn-hover-bg: #c2410c;
+  --bs-btn-hover-border-color: #c2410c;
+  --bs-btn-active-bg: #9a3412;
+  --bs-btn-active-border-color: #9a3412;
+  --bs-btn-disabled-color: #c2410c;
+  --bs-btn-disabled-border-color: #c2410c;
 }
 
-/* Checkbox & radio ikut oranye saat dipilih */
 .form-check-input:checked {
   background-color: var(--bs-primary);
   border-color: var(--bs-primary);
 }
 
+/* Indikator halaman aktif di navbar (warna + garis bawah agar tidak bergantung warna saja) */
+.navbar .nav-link[aria-current="page"] {
+  color: var(--bs-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Lebar dropdown notifikasi aman di layar 360px */
+.menu-notifikasi {
+  min-width: min(320px, calc(100dvw - 2rem));
+  max-width: calc(100dvw - 2rem);
+}
+
 /* Tab Deskripsi / Spesifikasi */
-.nav-tabs .nav-link        { color: var(--bs-secondary-color); }
-.nav-tabs .nav-link.active { color: var(--bs-primary); font-weight: 600; }
+.nav-tabs .nav-link {
+  color: var(--bs-secondary-color);
+}
+.nav-tabs .nav-link.active {
+  color: var(--bs-primary);
+  font-weight: 600;
+}
 
 
 /* ============ 2. Bingkai foto produk ============ */
 .gambar-produk {
   background-color: var(--bs-tertiary-bg);
   border-radius: var(--bs-border-radius-lg);
-  overflow: hidden;            /* bagian yang keluar bingkai dipotong */
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 4rem;             /* ukuran ikon (tidak berpengaruh ke foto) */
+  font-size: 3.25rem;
   color: var(--bs-secondary-color);
 }
 
-/* Foto selalu memenuhi bingkai tanpa peregangan */
 .gambar-produk img {
   width: 100%;
   height: 100%;
-  object-fit: contain;         /* foto utuh. Ganti ke "cover" jika ingin penuh */
+  object-fit: contain;
   padding: 8px;
 }
 
-/* Tiga ukuran bingkai (semuanya persegi) */
-.gambar-produk.kecil  { width: 90px; height: 90px; font-size: 2.5rem; }  /* keranjang & checkout */
-.gambar-produk.sedang { width: 100%; aspect-ratio: 1 / 1; }              /* kartu produk */
-.gambar-produk.besar  { width: 100%; aspect-ratio: 1 / 1; font-size: 8rem; }  /* halaman detail */
-
-
-/* ============ 3. Komponen kecil ============ */
-
-/* Lingkaran ikon kategori (class Bootstrap diatur di HTML, ini hanya ukurannya) */
-.ikon-kategori {
-  width: 72px;
-  height: 72px;
+.gambar-produk.kecil {
+  width: 68px;
+  height: 68px;
   font-size: 2rem;
 }
 
-/* Kartu produk yang bisa diklik: efek saat kursor di atasnya */
+.gambar-produk.sedang {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.gambar-produk.besar {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  font-size: 6rem;
+}
+
+@media (min-width: 576px) {
+  .gambar-produk {
+    font-size: 4rem;
+  }
+  .gambar-produk.kecil {
+    width: 88px;
+    height: 88px;
+    font-size: 2.5rem;
+  }
+  .gambar-produk.besar {
+    font-size: 8rem;
+  }
+}
+
+
+/* ============ 3. Komponen katalog, kartu & checkout ============ */
+
+/* Lingkaran ikon kategori responsif untuk layar 360px hingga desktop */
+.ikon-kategori {
+  width: 54px;
+  height: 54px;
+  font-size: 1.45rem;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+@media (min-width: 576px) {
+  .ikon-kategori {
+    width: 68px;
+    height: 68px;
+    font-size: 1.85rem;
+  }
+}
+
+.kategori-tautan:hover .ikon-kategori,
+.kategori-tautan[aria-current="page"] .ikon-kategori {
+  border-color: var(--bs-primary) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+  color: var(--bs-primary);
+}
+
+/* Judul kartu produk dibatasi 2 baris agar tinggi kartu sejajar rapi */
+.judul-produk-kartu {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+  min-height: 2.7em;
+}
+
+/* Efek kartu produk */
 .kartu-produk {
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
+
 .kartu-produk:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--bs-primary) !important;
-  box-shadow: var(--bs-box-shadow);
+  box-shadow: var(--bs-box-shadow-sm);
 }
 
-/* Ringkasan keranjang/checkout menempel di bawah navbar saat digulir */
-.ringkasan-sticky {
-  top: 90px;
+@media (prefers-reduced-motion: reduce) {
+  .kartu-produk,
+  .ikon-kategori {
+    transition: none;
+  }
+  .kartu-produk:hover {
+    transform: none;
+  }
 }
 
-/* Opsi pengiriman / pembayaran: kotak berubah oranye saat dipilih */
+/* Banner hero beranda */
+.banner-utama {
+  background: linear-gradient(135deg, #1c1917 0%, #292524 60%, #431407 100%);
+}
+
+/* Ringkasan keranjang/checkout hanya sticky di layar desktop (lg+) */
+@media (min-width: 992px) {
+  .ringkasan-sticky {
+    position: sticky;
+    top: 90px;
+  }
+}
+
+/* Tombol pengubah jumlah mudah disentuh di perangkat mobile */
+.tombol-kuantitas {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+/* Opsi pengiriman / pembayaran */
 .opsi-pilihan {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   border: var(--bs-border-width) solid var(--bs-border-color);
   border-radius: var(--bs-border-radius-lg);
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
 }
+
+@media (min-width: 576px) {
+  .opsi-pilihan {
+    padding: 14px 16px;
+  }
+}
+
 .opsi-pilihan:has(input:checked) {
   border-color: var(--bs-primary);
   background-color: var(--bs-primary-bg-subtle);

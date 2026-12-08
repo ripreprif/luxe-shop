@@ -133,8 +133,8 @@ function inisialisasiHalamanProduk(itemProduk) {
   tabel.innerHTML = itemProduk.spesifikasi.map(function (baris) {
     return (
       '<tr>' +
-        '<th scope="row" class="text-secondary fw-normal w-25">' + teksAman(baris[0]) + '</th>' +
-        '<td>' + teksAman(baris[1]) + '</td>' +
+        '<th scope="row" class="text-secondary fw-medium col-5 col-sm-4">' + teksAman(baris[0]) + '</th>' +
+        '<td class="text-break">' + teksAman(baris[1]) + '</td>' +
       '</tr>'
     );
   }).join('');
@@ -221,24 +221,5 @@ function tampilkanProdukLain(produkAktif) {
   const wadah = document.getElementById('produkLain');
   if (!wadah) return;
 
-  wadah.innerHTML = daftarLain.map(function (p) {
-    const diskon = p.diskon > 0
-      ? '<span class="badge bg-primary-subtle text-primary mb-2">' + teksAman(p.diskon) + '% OFF</span>'
-      : '';
-
-    return (
-      '<div class="col-6 col-lg-3">' +
-        '<div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">' +
-          '<a href="produk.html?id=' + encodeURIComponent(p.id) + '" class="stretched-link" aria-label="' + teksAman(p.nama) + '"></a>' +
-          '<div class="gambar-produk sedang mb-3">' + buatGambar(p) + '</div>' +
-          diskon +
-          '<p class="small mb-1">' + teksAman(p.nama) + '</p>' +
-          '<strong class="d-block mb-2">' + formatRupiah(p.harga) + '</strong>' +
-          '<button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="' + teksAman(p.id) + '">' +
-            '<i class="bi bi-cart-plus" aria-hidden="true"></i> Keranjang' +
-          '</button>' +
-        '</div>' +
-      '</div>'
-    );
-  }).join('');
+  wadah.innerHTML = daftarLain.map(buatKartuProduk).join('');
 }

@@ -58,21 +58,22 @@ function inisialisasiCheckout() {
   let subtotal = 0;
   let totalUnit = 0;
 
-  daftarBarang.innerHTML = barangCheckout.map(function (barang) {
+  daftarBarang.innerHTML = barangCheckout.map(function (barang, indeks) {
     const totalBarang = barang.harga * barang.jumlah;
     subtotal += totalBarang;
     totalUnit += barang.jumlah;
+    const kelasBatas = indeks < barangCheckout.length - 1 ? ' pb-3 mb-3 border-bottom' : '';
 
     return (
-      '<div class="d-flex align-items-center gap-3 mb-3">' +
+      '<div class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2 gap-sm-3' + kelasBatas + '">' +
         '<a href="produk.html?id=' + encodeURIComponent(barang.id) + '" class="gambar-produk kecil flex-shrink-0 text-decoration-none">' +
           buatGambar(barang) +
         '</a>' +
-        '<div class="flex-grow-1">' +
-          '<a href="produk.html?id=' + encodeURIComponent(barang.id) + '" class="text-dark text-decoration-none">' + teksAman(barang.nama) + '</a>' +
+        '<div class="flex-grow-1 min-w-0">' +
+          '<a href="produk.html?id=' + encodeURIComponent(barang.id) + '" class="fw-medium text-dark text-decoration-none d-block text-break">' + teksAman(barang.nama) + '</a>' +
           '<div class="small text-secondary">' + formatRupiah(barang.harga) + ' × ' + teksAman(barang.jumlah) + '</div>' +
         '</div>' +
-        '<strong>' + formatRupiah(totalBarang) + '</strong>' +
+        '<strong class="ms-auto text-primary text-nowrap">' + formatRupiah(totalBarang) + '</strong>' +
       '</div>'
     );
   }).join('');

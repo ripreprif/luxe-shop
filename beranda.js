@@ -1,33 +1,13 @@
 // Luxe Shop - beranda: katalog, kategori, dan hasil pencarian
 // Alamat yang didukung: index.html?q=kata  dan  index.html?kategori=Nama
 
-function kartuProduk(produk) {
-  var diskon = produk.diskon > 0
-    ? '<span class="badge bg-primary-subtle text-primary mb-2">' + teksAman(produk.diskon) + '% OFF</span>'
-    : '';
-
-  return ''
-    + '<div class="col-6 col-lg-3">'
-    +   '<div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">'
-    +     '<a href="produk.html?id=' + encodeURIComponent(produk.id) + '" class="stretched-link" aria-label="' + teksAman(produk.nama) + '"></a>'
-    +     '<div class="gambar-produk sedang mb-3">' + buatGambar(produk) + '</div>'
-    +     diskon
-    +     '<p class="mb-1 small">' + teksAman(produk.nama) + '</p>'
-    +     '<strong class="d-block mb-2">' + formatRupiah(produk.harga) + '</strong>'
-    +     '<button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="' + teksAman(produk.id) + '">'
-    +       '<i class="bi bi-cart-plus" aria-hidden="true"></i> Keranjang'
-    +     '</button>'
-    +   '</div>'
-    + '</div>';
-}
-
 function produkCocok(produk, kata) {
   var teks = (produk.nama + ' ' + produk.ringkasan + ' ' + (produk.kategori || '')).toLowerCase();
   return teks.indexOf(kata) !== -1;
 }
 
 function renderDaftar(wadah, daftar) {
-  wadah.innerHTML = daftar.map(kartuProduk).join('');
+  wadah.innerHTML = daftar.map(buatKartuProduk).join('');
 }
 
 var daftarSemua = document.getElementById('daftarSemua');

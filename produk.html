@@ -10,12 +10,12 @@
   <link href="style.css" rel="stylesheet">
 </head>
 
-<body class="bg-body-tertiary">
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
 
   <!-- ====================================================
-       NAVBAR (konsisten di semua halaman penjelajahan)
+       NAVBAR
        ==================================================== -->
-  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-2 py-lg-3" aria-label="Navigasi utama">
     <div class="container">
 
       <!-- Logo -->
@@ -31,29 +31,30 @@
 
       <!-- Tombol menu untuk layar kecil -->
       <button class="navbar-toggler" type="button"
-              data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-label="Buka menu navigasi">
+              data-bs-toggle="collapse" data-bs-target="#menuUtama"
+              aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="menuUtama">
 
         <!-- Kolom pencarian di tengah -->
-        <form class="flex-grow-1 mx-lg-5 my-3 my-lg-0" id="formCari" action="index.html" method="get" role="search" novalidate>
+        <form class="flex-grow-1 mx-lg-4 mx-xl-5 my-3 my-lg-0" id="formCari" action="index.html" method="get" role="search" novalidate>
           <label class="visually-hidden" for="inputCari">Cari produk</label>
           <input class="form-control rounded-pill px-4 bg-light"
-                 id="inputCari" type="search" name="q" placeholder="Search products..."
+                 id="inputCari" type="search" name="q" placeholder="Cari produk..."
                  minlength="2" autocorrect="off" autocapitalize="none" spellcheck="false" required>
           <div class="invalid-feedback px-3" id="bantuanCari">Masukkan minimal 2 karakter.</div>
         </form>
 
         <!-- Menu kanan -->
-        <ul class="navbar-nav align-items-lg-center gap-lg-3">
+        <ul class="navbar-nav align-items-lg-center gap-lg-2 gap-xl-3">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="keranjang.html"><i class="bi bi-cart3" aria-hidden="true"></i> Cart <span class="badge-keranjang badge text-bg-primary rounded-pill d-none">0</span></a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#populer">Search</a></li>
           <li class="nav-item dropdown">
             <button class="nav-link border-0 bg-transparent dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</button>
-            <ul class="dropdown-menu dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
               <li><h6 class="dropdown-header" data-alamat="nama">Didin</h6></li>
               <li><button type="button" class="dropdown-item" data-buka-alamat>Ubah alamat</button></li>
               <li><a class="dropdown-item" href="keranjang.html">Keranjang</a></li>
@@ -64,7 +65,7 @@
               <i class="bi bi-bell" aria-hidden="true"></i>
               <span class="badge-notifikasi badge text-bg-danger rounded-pill d-none">0</span>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end" id="menuNotifikasi"></ul>
+            <ul class="dropdown-menu dropdown-menu-end menu-notifikasi shadow-sm" id="menuNotifikasi"></ul>
           </li>
         </ul>
       </div>
@@ -72,13 +73,14 @@
   </nav>
 
 
-  <main class="container py-4">
+  <main class="container py-3 py-md-4 flex-grow-1">
 
     <!-- Tampil jika id produk di alamat tidak ditemukan -->
-    <section id="produkTidakAda" class="bg-white border rounded-4 p-5 text-center d-none">
-      <i class="bi bi-search display-1 text-secondary"></i>
-      <h2 class="h4 mt-3">Produk tidak ditemukan</h2>
-      <a href="index.html" class="btn btn-primary px-4 mt-2">Kembali ke beranda</a>
+    <section id="produkTidakAda" class="bg-white border rounded-4 p-4 p-md-5 text-center d-none">
+      <i class="bi bi-search display-3 text-secondary" aria-hidden="true"></i>
+      <h1 class="h4 fw-bold mt-3">Produk tidak ditemukan</h1>
+      <p class="text-secondary mb-3">Produk yang kamu cari tidak tersedia atau tautannya sudah berubah.</p>
+      <a href="index.html" class="btn btn-primary px-4">Kembali ke beranda</a>
     </section>
 
 
@@ -90,62 +92,66 @@
         <ol class="breadcrumb small mb-0">
           <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
           <li class="breadcrumb-item"><a href="index.html" id="tautanKategoriProduk" class="text-decoration-none">Kategori</a></li>
-          <li class="breadcrumb-item active text-truncate" aria-current="page" id="breadcrumbNamaProduk">Detail Produk</li>
+          <li class="breadcrumb-item active text-break" aria-current="page" id="breadcrumbNamaProduk">Detail Produk</li>
         </ol>
       </nav>
 
       <!-- ---------- Bagian atas: foto + info utama ---------- -->
-      <section class="bg-white border rounded-4 p-4 mb-4">
-        <div class="row g-4">
+      <section class="bg-white border rounded-4 p-3 p-md-4 mb-4">
+        <div class="row g-3 g-lg-4">
 
           <!-- Foto produk -->
-          <div class="col-lg-5">
+          <div class="col-md-5">
             <div class="gambar-produk besar" id="gambarProduk"></div>
           </div>
 
           <!-- Info produk -->
-          <div class="col-lg-7">
-            <h1 class="h3 mb-2" id="namaProduk"></h1>
+          <div class="col-md-7 d-flex flex-column">
+            <h1 class="h3 fw-bold mb-2" id="namaProduk"></h1>
 
-            <p class="text-secondary mb-3">
-              <i class="bi bi-star-fill text-warning"></i> <span id="ratingProduk"></span>
-              · <span id="terjualProduk"></span> terjual
+            <p class="text-secondary small mb-3">
+              <i class="bi bi-star-fill text-warning" aria-hidden="true"></i> <strong class="text-dark" id="ratingProduk"></strong>
+              <span aria-hidden="true">·</span> <span id="terjualProduk"></span> terjual
             </p>
 
             <!-- Harga -->
-            <div class="bg-light rounded-3 p-3 mb-3">
-              <span class="fs-2 fw-bold text-primary" id="hargaProduk"></span>
-              <span class="badge bg-primary-subtle text-primary ms-2 d-none" id="badgeDiskon"></span>
-              <div class="text-decoration-line-through text-secondary small d-none" id="hargaCoret"></div>
+            <div class="bg-body-tertiary border rounded-3 p-3 mb-3">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="fs-2 fw-bold text-primary lh-1" id="hargaProduk"></span>
+                <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle d-none" id="badgeDiskon"></span>
+              </div>
+              <div class="text-decoration-line-through text-secondary small mt-1 d-none" id="hargaCoret"></div>
             </div>
 
-            <p class="text-secondary" id="ringkasanProduk"></p>
+            <p class="text-secondary mb-3" id="ringkasanProduk"></p>
 
             <!-- Info tambahan -->
             <ul class="list-unstyled small mb-4">
-              <li class="mb-1"><i class="bi bi-box-seam text-secondary"></i> Stok tersedia: <strong id="stokProduk"></strong></li>
-              <li><i class="bi bi-geo-alt-fill text-primary"></i> Dikirim dari <strong id="lokasiProduk"></strong></li>
+              <li class="mb-1"><i class="bi bi-box-seam text-secondary me-1" aria-hidden="true"></i> Stok tersedia: <strong id="stokProduk"></strong></li>
+              <li><i class="bi bi-geo-alt-fill text-primary me-1" aria-hidden="true"></i> Dikirim dari <strong id="lokasiProduk"></strong></li>
             </ul>
 
             <!-- Pilih jumlah -->
             <div class="d-flex align-items-center gap-3 mb-4">
-              <span>Jumlah</span>
+              <span class="fw-medium small text-secondary">Jumlah</span>
               <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-sm btn-outline-primary" id="tombolKurang" aria-label="Kurangi jumlah">−</button>
-                <span class="fw-semibold px-2" id="jumlahProduk">1</span>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="tombolTambah" aria-label="Tambah jumlah">+</button>
+                <button type="button" class="btn btn-sm btn-outline-primary tombol-kuantitas" id="tombolKurang" aria-label="Kurangi jumlah">−</button>
+                <span class="fw-semibold px-2 text-center" style="min-width: 2rem;" id="jumlahProduk">1</span>
+                <button type="button" class="btn btn-sm btn-outline-primary tombol-kuantitas" id="tombolTambah" aria-label="Tambah jumlah">+</button>
               </div>
             </div>
 
-            <!-- Total + tombol beli -->
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <!-- Total + tombol beli (tumpuk penuh di 360px, sebaris di layar >= sm) -->
+            <div class="mt-auto pt-3 border-top d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
               <div>
-                <small class="text-secondary d-block">Total</small>
-                <strong class="fs-4" id="totalProduk"></strong>
+                <small class="text-secondary d-block">Total harga</small>
+                <strong class="fs-4 text-primary" id="totalProduk"></strong>
               </div>
-              <div class="d-flex gap-2">
-                <button type="button" class="btn btn-outline-primary px-4 py-2" id="tombolKeranjang"><i class="bi bi-cart-plus" aria-hidden="true"></i> Tambah ke keranjang</button>
-                <button type="button" class="btn btn-primary px-4 py-2" id="tombolBeli">Beli sekarang</button>
+              <div class="d-grid d-sm-flex gap-2">
+                <button type="button" class="btn btn-outline-primary px-3 px-lg-4 py-2" id="tombolKeranjang">
+                  <i class="bi bi-cart-plus" aria-hidden="true"></i> Tambah ke keranjang
+                </button>
+                <button type="button" class="btn btn-primary px-3 px-lg-4 py-2 fw-semibold" id="tombolBeli">Beli sekarang</button>
               </div>
             </div>
           </div>
@@ -155,8 +161,8 @@
 
 
       <!-- ---------- Video produk ---------- -->
-      <section class="bg-white border rounded-4 p-4 mb-4">
-        <h2 class="h5 mb-3">Video produk</h2>
+      <section class="bg-white border rounded-4 p-3 p-md-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">Video Produk</h2>
         <div class="row">
           <div class="col-lg-8 mx-auto" id="areaVideo"></div>
         </div>
@@ -164,7 +170,7 @@
 
 
       <!-- ---------- Tab deskripsi & spesifikasi ---------- -->
-      <section class="bg-white border rounded-4 p-4 mb-4">
+      <section class="bg-white border rounded-4 p-3 p-md-4 mb-4 mb-lg-5">
         <ul class="nav nav-tabs mb-3" role="tablist">
           <li class="nav-item" role="presentation">
             <button type="button" class="nav-link active" id="btnTabDeskripsi" data-bs-toggle="tab" data-bs-target="#tabDeskripsi" role="tab" aria-controls="tabDeskripsi" aria-selected="true">Deskripsi</button>
@@ -176,15 +182,18 @@
 
         <div class="tab-content">
           <div class="tab-pane fade show active" id="tabDeskripsi" role="tabpanel" aria-labelledby="btnTabDeskripsi">
-            <p id="teksDeskripsi"></p>
-            <h3 class="h6">Keunggulan</h3>
-            <ul class="mb-0" id="daftarFitur"></ul>
+            <p class="mb-3" id="teksDeskripsi"></p>
+            <h3 class="h6 fw-semibold mb-2">Keunggulan</h3>
+            <ul class="mb-0 ps-3" id="daftarFitur"></ul>
           </div>
 
           <div class="tab-pane fade" id="tabSpesifikasi" role="tabpanel" aria-labelledby="btnTabSpesifikasi">
-            <table class="table mb-0">
-              <tbody id="tabelSpesifikasi"></tbody>
-            </table>
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Tabel spesifikasi produk">
+              <table class="table table-striped align-middle mb-0">
+                <caption class="visually-hidden">Spesifikasi teknis produk</caption>
+                <tbody id="tabelSpesifikasi"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -192,16 +201,18 @@
 
       <!-- ---------- Produk lainnya ---------- -->
       <section>
-        <h2 class="h4 mb-3">Produk lainnya</h2>
-        <div class="row g-3" id="produkLain"></div>
+        <h2 class="h4 fw-bold mb-3">Produk Lainnya</h2>
+        <div class="row g-2 g-sm-3" id="produkLain"></div>
       </section>
 
     </div>
   </main>
 
 
-  <footer class="bg-white border-top py-4 mt-5 text-center text-secondary small">
-    © 2026 Luxe Shop. All rights reserved.
+  <footer class="bg-white border-top py-4 mt-auto text-center text-secondary small">
+    <div class="container">
+      © 2026 Luxe Shop. All rights reserved.
+    </div>
   </footer>
 
 

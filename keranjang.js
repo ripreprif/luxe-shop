@@ -39,6 +39,43 @@ function buatGambar(produk) {
   return '<i class="bi ' + teksAman(produk.ikon || 'bi-box-seam') + '" aria-hidden="true"></i>';
 }
 
+// Kartu produk seragam (dipakai di beranda, rekomendasi keranjang, dan produk lainnya)
+function buatKartuProduk(produk) {
+  const badgeDiskon = produk.diskon > 0
+    ? '<span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">' + teksAman(produk.diskon) + '% OFF</span>'
+    : '';
+  const hargaCoret = produk.diskon > 0 && produk.hargaCoret > 0
+    ? '<span class="text-decoration-line-through text-secondary small">' + formatRupiah(produk.hargaCoret) + '</span>'
+    : '';
+
+  return (
+    '<div class="col-6 col-md-4 col-lg-3">' +
+      '<article class="bg-white border rounded-4 kartu-produk p-2 p-sm-3 h-100 position-relative d-flex flex-column">' +
+        '<a href="produk.html?id=' + encodeURIComponent(produk.id) + '" class="stretched-link" aria-label="' + teksAman(produk.nama) + '"></a>' +
+        '<div class="gambar-produk sedang mb-2 mb-sm-3">' + buatGambar(produk) + '</div>' +
+        '<div class="d-flex flex-wrap align-items-center gap-1 mb-1">' +
+          badgeDiskon +
+          (produk.kategori ? '<span class="badge text-bg-light border text-secondary fw-normal">' + teksAman(produk.kategori) + '</span>' : '') +
+        '</div>' +
+        '<h3 class="fs-6 fw-medium mb-1 judul-produk-kartu">' + teksAman(produk.nama) + '</h3>' +
+        '<p class="text-secondary small mb-2">' +
+          '<i class="bi bi-star-fill text-warning" aria-hidden="true"></i> ' + teksAman(produk.rating) +
+          ' <span aria-hidden="true">·</span> ' + teksAman(produk.terjual) + ' terjual' +
+        '</p>' +
+        '<div class="mt-auto pt-1">' +
+          '<div class="d-flex flex-wrap align-items-baseline gap-1 mb-2">' +
+            '<strong class="text-primary fs-6">' + formatRupiah(produk.harga) + '</strong>' +
+            hargaCoret +
+          '</div>' +
+          '<button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="' + teksAman(produk.id) + '">' +
+            '<i class="bi bi-cart-plus" aria-hidden="true"></i> Keranjang' +
+          '</button>' +
+        '</div>' +
+      '</article>' +
+    '</div>'
+  );
+}
+
 
 // ============ 2. Baca & simpan keranjang ============
 

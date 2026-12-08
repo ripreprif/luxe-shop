@@ -15,8 +15,8 @@ function buatBarisKeranjang(item, produk) {
   let infoDiskon = '';
   if (produk.diskon > 0) {
     infoDiskon =
-      '<span class="badge bg-primary-subtle text-primary ms-2">' + teksAman(produk.diskon) + '% OFF</span>' +
-      '<div class="text-decoration-line-through text-secondary small">' + formatRupiah(produk.hargaCoret) + '</div>';
+      '<span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">' + teksAman(produk.diskon) + '% OFF</span>' +
+      '<span class="text-decoration-line-through text-secondary small">' + formatRupiah(produk.hargaCoret) + '</span>';
   }
 
   const batasKurang = item.jumlah <= 1 ? 'disabled' : '';
@@ -24,7 +24,7 @@ function buatBarisKeranjang(item, produk) {
 
   return (
     '<div class="bg-white border rounded-4 p-3 mb-3 item-keranjang" data-id="' + teksAman(produk.id) + '">' +
-      '<div class="row g-3 align-items-center">' +
+      '<div class="row g-2 g-sm-3 align-items-center">' +
         '<div class="col-auto">' +
           '<input class="form-check-input pilih-item" type="checkbox" ' +
                  (item.dipilih ? 'checked ' : '') +
@@ -35,20 +35,24 @@ function buatBarisKeranjang(item, produk) {
             buatGambar(produk) +
           '</a>' +
         '</div>' +
-        '<div class="col">' +
-          '<a href="produk.html?id=' + encodeURIComponent(produk.id) + '" class="small text-secondary text-decoration-none">' + teksAman(produk.nama) + '</a>' +
-          '<div>' +
-            '<span class="fw-semibold">' + formatRupiah(produk.harga) + '</span>' +
+        '<div class="col min-w-0">' +
+          '<a href="produk.html?id=' + encodeURIComponent(produk.id) + '" class="fw-medium text-dark text-decoration-none d-block text-break mb-1">' + teksAman(produk.nama) + '</a>' +
+          '<div class="d-flex flex-wrap align-items-center gap-1 mb-1">' +
+            '<span class="fw-bold text-primary">' + formatRupiah(produk.harga) + '</span>' +
             infoDiskon +
           '</div>' +
-          '<div class="small text-secondary mb-1">Stok: ' + teksAman(produk.stok) + '</div>' +
-          '<button type="button" class="btn btn-link btn-sm p-0 text-danger text-decoration-none tombol-hapus"><i class="bi bi-trash" aria-hidden="true"></i> Hapus</button>' +
+          '<div class="small text-secondary">Stok: ' + teksAman(produk.stok) + '</div>' +
         '</div>' +
         '<div class="col-12 col-md-auto">' +
-          '<div class="d-flex align-items-center justify-content-end gap-2">' +
-            '<button type="button" class="btn btn-sm btn-outline-primary tombol-kurang" aria-label="Kurangi jumlah ' + teksAman(produk.nama) + '" ' + batasKurang + '>−</button>' +
-            '<span class="fw-semibold px-1">' + teksAman(item.jumlah) + '</span>' +
-            '<button type="button" class="btn btn-sm btn-outline-primary tombol-tambah" aria-label="Tambah jumlah ' + teksAman(produk.nama) + '" ' + batasTambah + '>+</button>' +
+          '<div class="d-flex align-items-center justify-content-between justify-content-md-end gap-3 pt-2 pt-md-0 border-top border-md-0">' +
+            '<button type="button" class="btn btn-link btn-sm p-0 text-danger text-decoration-none tombol-hapus">' +
+              '<i class="bi bi-trash" aria-hidden="true"></i> Hapus' +
+            '</button>' +
+            '<div class="d-flex align-items-center gap-2">' +
+              '<button type="button" class="btn btn-sm btn-outline-primary tombol-kuantitas tombol-kurang" aria-label="Kurangi jumlah ' + teksAman(produk.nama) + '" ' + batasKurang + '>−</button>' +
+              '<span class="fw-semibold px-1 text-center" style="min-width: 1.75rem;">' + teksAman(item.jumlah) + '</span>' +
+              '<button type="button" class="btn btn-sm btn-outline-primary tombol-kuantitas tombol-tambah" aria-label="Tambah jumlah ' + teksAman(produk.nama) + '" ' + batasTambah + '>+</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -180,39 +184,11 @@ function renderRekomendasi() {
   const wadah = document.getElementById('rekomendasi');
   if (!wadah) return;
 
-  const kartuHtml = [];
-  idRekomendasi.forEach(function (id) {
-    const produk = cariProduk(id);
-    if (!produk) return;
+  const produkRekomendasi = idRekomendasi
+    .map(cariProduk)
+    .filter(Boolean);
 
-    const infoDiskon = produk.diskon > 0
-      ? '<span class="badge bg-primary-subtle text-primary mb-2">' + teksAman(produk.diskon) + '% OFF</span>'
-      : '';
-    const hargaCoret = produk.diskon > 0
-      ? '<div class="text-decoration-line-through text-secondary small">' + formatRupiah(produk.hargaCoret) + '</div>'
-      : '';
-
-    kartuHtml.push(
-      '<div class="col-6 col-lg-3">' +
-        '<div class="bg-white border rounded-4 kartu-produk p-3 h-100 position-relative">' +
-          '<a href="produk.html?id=' + encodeURIComponent(produk.id) + '" class="stretched-link" aria-label="' + teksAman(produk.nama) + '"></a>' +
-          '<div class="gambar-produk sedang mb-3">' + buatGambar(produk) + '</div>' +
-          infoDiskon +
-          '<p class="small mb-1">' + teksAman(produk.nama) + '</p>' +
-          '<strong class="d-block fs-5">' + formatRupiah(produk.harga) + '</strong>' +
-          hargaCoret +
-          '<small class="text-secondary d-block mb-2">' +
-            '<i class="bi bi-star-fill text-warning" aria-hidden="true"></i> ' + teksAman(produk.rating) + ' · ' + teksAman(produk.terjual) + ' terjual' +
-          '</small>' +
-          '<button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="' + teksAman(produk.id) + '">' +
-            '<i class="bi bi-cart-plus" aria-hidden="true"></i> Keranjang' +
-          '</button>' +
-        '</div>' +
-      '</div>'
-    );
-  });
-
-  wadah.innerHTML = kartuHtml.join('');
+  wadah.innerHTML = produkRekomendasi.map(buatKartuProduk).join('');
 }
 
 
