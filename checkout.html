@@ -21,7 +21,9 @@
         <span class="text-primary">Luxe</span> shop
       </a>
       <span class="fw-semibold">Checkout</span>
-      <a href="keranjang.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left"></i> Kembali ke keranjang</a>
+      <a href="keranjang.html" class="btn btn-outline-primary btn-sm" id="tautanKembaliCheckout">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> <span id="teksKembaliCheckout">Kembali ke keranjang</span>
+      </a>
     </div>
   </nav>
 
@@ -30,31 +32,32 @@
 
     <!-- Tampil jika belum ada barang yang dipilih -->
     <section id="keranjangKosong" class="bg-white border rounded-4 p-5 text-center d-none">
-      <i class="bi bi-cart-x display-1 text-secondary"></i>
-      <h2 class="h4 mt-3">Belum ada barang yang dipilih</h2>
+      <i class="bi bi-cart-x display-1 text-secondary" aria-hidden="true"></i>
+      <h1 class="h4 mt-3">Belum ada barang yang dipilih</h1>
       <p class="text-secondary">Pilih barang di keranjang dulu, lalu klik Checkout.</p>
       <a href="keranjang.html" class="btn btn-primary px-4">Ke keranjang</a>
     </section>
 
 
     <!-- Tampil jika ada barang -->
-    <div class="row g-4" id="areaCheckout">
+    <form class="row g-4" id="areaCheckout" novalidate>
 
       <!-- ---------- Kolom kiri: data pesanan ---------- -->
       <div class="col-lg-8">
 
         <!-- 1. Alamat pengiriman -->
         <section class="bg-white border rounded-4 p-4 mb-3">
-          <div class="d-flex justify-content-between align-items-start">
+          <div class="d-flex justify-content-between align-items-start gap-3">
             <div>
               <h2 class="h5 mb-2">Alamat pengiriman</h2>
-              <p class="mb-0">
-                <i class="bi bi-geo-alt-fill text-primary"></i>
-                <strong>Didin</strong><br>
-                4140 Parker Rd. Allentown, New Mexico 31134
+              <p class="mb-1">
+                <i class="bi bi-geo-alt-fill text-primary" aria-hidden="true"></i>
+                <strong data-alamat="nama">Didin</strong>
+                <span class="text-secondary small ms-1">(<span data-alamat="telepon">081234567890</span>)</span>
               </p>
+              <p class="mb-0 text-secondary" data-alamat="alamat">4140 Parker Rd. Allentown, New Mexico 31134</p>
             </div>
-            <a href="#" class="text-primary text-decoration-none">Ubah</a>
+            <button type="button" class="btn btn-link p-0 text-decoration-none flex-shrink-0" data-buka-alamat>Ubah</button>
           </div>
         </section>
 
@@ -65,11 +68,11 @@
         </section>
 
         <!-- 3. Metode pengiriman -->
-        <section class="bg-white border rounded-4 p-4 mb-3">
-          <h2 class="h5 mb-3">Metode pengiriman</h2>
+        <fieldset class="bg-white border rounded-4 p-4 mb-3">
+          <legend class="h5 mb-3 float-none w-auto p-0">Metode pengiriman</legend>
 
           <label class="opsi-pilihan mb-2">
-            <input class="form-check-input mt-0" type="radio" name="pengiriman" value="20000" checked>
+            <input class="form-check-input mt-0" type="radio" name="pengiriman" value="20000" data-label-pengiriman="Reguler" checked required>
             <span class="flex-grow-1">
               <strong>Reguler</strong><br>
               <small class="text-secondary">Tiba dalam 3–5 hari</small>
@@ -78,48 +81,50 @@
           </label>
 
           <label class="opsi-pilihan">
-            <input class="form-check-input mt-0" type="radio" name="pengiriman" value="50000">
+            <input class="form-check-input mt-0" type="radio" name="pengiriman" value="50000" data-label-pengiriman="Express" required>
             <span class="flex-grow-1">
               <strong>Express</strong><br>
               <small class="text-secondary">Tiba dalam 1–2 hari</small>
             </span>
             <strong>Rp 50.000</strong>
           </label>
-        </section>
+        </fieldset>
 
         <!-- 4. Metode pembayaran -->
-        <section class="bg-white border rounded-4 p-4 mb-3">
-          <h2 class="h5 mb-3">Metode pembayaran</h2>
+        <fieldset class="bg-white border rounded-4 p-4 mb-3">
+          <legend class="h5 mb-3 float-none w-auto p-0">Metode pembayaran</legend>
 
           <label class="opsi-pilihan mb-2">
-            <input class="form-check-input mt-0" type="radio" name="pembayaran" checked>
-            <i class="bi bi-credit-card fs-4 text-primary"></i>
+            <input class="form-check-input mt-0" type="radio" name="pembayaran" value="Kartu kredit / debit" checked required>
+            <i class="bi bi-credit-card fs-4 text-primary" aria-hidden="true"></i>
             <span class="flex-grow-1">Kartu kredit / debit</span>
           </label>
 
           <label class="opsi-pilihan mb-2">
-            <input class="form-check-input mt-0" type="radio" name="pembayaran">
-            <i class="bi bi-bank fs-4 text-primary"></i>
+            <input class="form-check-input mt-0" type="radio" name="pembayaran" value="Transfer bank" required>
+            <i class="bi bi-bank fs-4 text-primary" aria-hidden="true"></i>
             <span class="flex-grow-1">Transfer bank</span>
           </label>
 
           <label class="opsi-pilihan mb-2">
-            <input class="form-check-input mt-0" type="radio" name="pembayaran">
-            <i class="bi bi-wallet2 fs-4 text-primary"></i>
+            <input class="form-check-input mt-0" type="radio" name="pembayaran" value="E-wallet" required>
+            <i class="bi bi-wallet2 fs-4 text-primary" aria-hidden="true"></i>
             <span class="flex-grow-1">E-wallet</span>
           </label>
 
           <label class="opsi-pilihan">
-            <input class="form-check-input mt-0" type="radio" name="pembayaran">
-            <i class="bi bi-cash-coin fs-4 text-primary"></i>
+            <input class="form-check-input mt-0" type="radio" name="pembayaran" value="Bayar di tempat (COD)" required>
+            <i class="bi bi-cash-coin fs-4 text-primary" aria-hidden="true"></i>
             <span class="flex-grow-1">Bayar di tempat (COD)</span>
           </label>
-        </section>
+        </fieldset>
 
         <!-- 5. Catatan -->
         <section class="bg-white border rounded-4 p-4">
-          <h2 class="h5 mb-3">Catatan untuk penjual</h2>
-          <textarea class="form-control" rows="2" placeholder="Contoh: tolong dibungkus kado"></textarea>
+          <label class="form-label h5 mb-3" for="catatanPenjual">
+            Catatan untuk penjual <span class="text-secondary fw-normal small">(opsional, maks. 200 karakter)</span>
+          </label>
+          <textarea class="form-control" id="catatanPenjual" name="catatan" rows="2" maxlength="200" placeholder="Contoh: tolong dibungkus kado"></textarea>
         </section>
 
       </div>
@@ -144,35 +149,42 @@
             <strong class="fs-4 text-primary" id="totalBayar">Rp 0</strong>
           </div>
 
-          <button class="btn btn-primary w-100 py-2" id="tombolPesan">Buat pesanan</button>
+          <button type="submit" class="btn btn-primary w-100 py-2" id="tombolPesan">Buat pesanan</button>
           <p class="text-secondary small text-center mt-3 mb-0">
             Dengan membuat pesanan, kamu menyetujui syarat &amp; ketentuan Luxe Shop.
           </p>
         </div>
       </div>
 
-    </div>
+    </form>
   </main>
 
 
   <!-- ====================================================
        POPUP PESANAN BERHASIL (modal Bootstrap)
        ==================================================== -->
-  <div class="modal fade" id="modalBerhasil" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal fade" id="modalBerhasil" tabindex="-1" data-bs-backdrop="static" aria-labelledby="judulModalBerhasil" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content text-center p-4 rounded-4">
-        <i class="bi bi-check-circle-fill display-1 text-success"></i>
-        <h2 class="h4 mt-2">Pesanan berhasil dibuat!</h2>
-        <p class="text-secondary">Terima kasih sudah belanja di Luxe Shop. Pesananmu sedang diproses.</p>
+        <i class="bi bi-check-circle-fill display-1 text-success" aria-hidden="true"></i>
+        <h2 class="h4 mt-2" id="judulModalBerhasil">Pesanan berhasil dibuat!</h2>
+        <p class="text-secondary mb-3">Terima kasih sudah belanja di Luxe Shop. Pesananmu sedang diproses.</p>
+        <div class="bg-light border rounded-3 p-3 small text-start mb-3 d-none" id="ringkasanPesananBerhasil"></div>
         <a href="index.html" class="btn btn-primary px-4">Kembali belanja</a>
       </div>
     </div>
   </div>
 
 
+  <footer class="bg-white border-top py-4 mt-5 text-center text-secondary small">
+    © 2026 Luxe Shop. All rights reserved.
+  </footer>
+
+
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="data-produk.js"></script>
   <script src="keranjang.js"></script>
+  <script src="navigasi.js"></script>
   <script src="checkout.js"></script>
 </body>
 </html>

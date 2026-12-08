@@ -13,20 +13,60 @@
 <body class="bg-body-tertiary">
 
   <!-- ====================================================
-       NAVBAR sederhana
+       NAVBAR (konsisten di semua halaman penjelajahan)
        ==================================================== -->
-  <nav class="navbar bg-white border-bottom py-3">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
     <div class="container">
+
+      <!-- Logo -->
       <a class="navbar-brand fw-bold fs-4" href="index.html">
         <span class="text-primary">Luxe</span> shop
       </a>
-      <span class="fw-semibold">Detail Produk</span>
-      <div class="d-flex gap-2">
-        <a href="keranjang.html" class="btn btn-outline-primary btn-sm">
-          <i class="bi bi-cart3"></i> Keranjang
-          <span class="badge-keranjang badge text-bg-primary rounded-pill d-none">0</span>
-        </a>
-        <a href="index.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Kembali belanja</a>
+
+      <!-- Ikon keranjang untuk HP -->
+      <a href="keranjang.html" class="btn position-relative d-lg-none ms-auto me-2" aria-label="Keranjang">
+        <i class="bi bi-cart3 fs-4" aria-hidden="true"></i>
+        <span class="badge-keranjang badge text-bg-primary rounded-pill d-none position-absolute top-0 start-100 translate-middle">0</span>
+      </a>
+
+      <!-- Tombol menu untuk layar kecil -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuUtama">
+
+        <!-- Kolom pencarian di tengah -->
+        <form class="flex-grow-1 mx-lg-5 my-3 my-lg-0" id="formCari" action="index.html" method="get" role="search" novalidate>
+          <label class="visually-hidden" for="inputCari">Cari produk</label>
+          <input class="form-control rounded-pill px-4 bg-light"
+                 id="inputCari" type="search" name="q" placeholder="Search products..."
+                 minlength="2" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+          <div class="invalid-feedback px-3" id="bantuanCari">Masukkan minimal 2 karakter.</div>
+        </form>
+
+        <!-- Menu kanan -->
+        <ul class="navbar-nav align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="keranjang.html"><i class="bi bi-cart3" aria-hidden="true"></i> Cart <span class="badge-keranjang badge text-bg-primary rounded-pill d-none">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#populer">Search</a></li>
+          <li class="nav-item dropdown">
+            <button class="nav-link border-0 bg-transparent dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header" data-alamat="nama">Didin</h6></li>
+              <li><button type="button" class="dropdown-item" data-buka-alamat>Ubah alamat</button></li>
+              <li><a class="dropdown-item" href="keranjang.html">Keranjang</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="nav-link border-0 bg-transparent fs-5 position-relative" type="button" data-bs-toggle="dropdown" aria-label="Notifikasi" aria-expanded="false">
+              <i class="bi bi-bell" aria-hidden="true"></i>
+              <span class="badge-notifikasi badge text-bg-danger rounded-pill d-none">0</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" id="menuNotifikasi"></ul>
+          </li>
+        </ul>
       </div>
     </div>
   </nav>
@@ -44,6 +84,15 @@
 
     <!-- Isi halaman (diisi otomatis oleh produk.js) -->
     <div id="areaProduk">
+
+      <!-- Jejak navigasi (breadcrumb) -->
+      <nav aria-label="Jejak navigasi" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+          <li class="breadcrumb-item"><a href="index.html" id="tautanKategoriProduk" class="text-decoration-none">Kategori</a></li>
+          <li class="breadcrumb-item active text-truncate" aria-current="page" id="breadcrumbNamaProduk">Detail Produk</li>
+        </ol>
+      </nav>
 
       <!-- ---------- Bagian atas: foto + info utama ---------- -->
       <section class="bg-white border rounded-4 p-4 mb-4">
@@ -82,9 +131,9 @@
             <div class="d-flex align-items-center gap-3 mb-4">
               <span>Jumlah</span>
               <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-primary" id="tombolKurang">−</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="tombolKurang" aria-label="Kurangi jumlah">−</button>
                 <span class="fw-semibold px-2" id="jumlahProduk">1</span>
-                <button class="btn btn-sm btn-outline-primary" id="tombolTambah">+</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="tombolTambah" aria-label="Tambah jumlah">+</button>
               </div>
             </div>
 
@@ -95,8 +144,8 @@
                 <strong class="fs-4" id="totalProduk"></strong>
               </div>
               <div class="d-flex gap-2">
-                <button class="btn btn-outline-primary px-4 py-2" id="tombolKeranjang"><i class="bi bi-cart-plus"></i> Tambah ke keranjang</button>
-                <button class="btn btn-primary px-4 py-2" id="tombolBeli">Beli sekarang</button>
+                <button type="button" class="btn btn-outline-primary px-4 py-2" id="tombolKeranjang"><i class="bi bi-cart-plus" aria-hidden="true"></i> Tambah ke keranjang</button>
+                <button type="button" class="btn btn-primary px-4 py-2" id="tombolBeli">Beli sekarang</button>
               </div>
             </div>
           </div>
@@ -116,23 +165,23 @@
 
       <!-- ---------- Tab deskripsi & spesifikasi ---------- -->
       <section class="bg-white border rounded-4 p-4 mb-4">
-        <ul class="nav nav-tabs mb-3">
-          <li class="nav-item">
-            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDeskripsi">Deskripsi</button>
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link active" id="btnTabDeskripsi" data-bs-toggle="tab" data-bs-target="#tabDeskripsi" role="tab" aria-controls="tabDeskripsi" aria-selected="true">Deskripsi</button>
           </li>
-          <li class="nav-item">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabSpesifikasi">Spesifikasi</button>
+          <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link" id="btnTabSpesifikasi" data-bs-toggle="tab" data-bs-target="#tabSpesifikasi" role="tab" aria-controls="tabSpesifikasi" aria-selected="false">Spesifikasi</button>
           </li>
         </ul>
 
         <div class="tab-content">
-          <div class="tab-pane fade show active" id="tabDeskripsi">
+          <div class="tab-pane fade show active" id="tabDeskripsi" role="tabpanel" aria-labelledby="btnTabDeskripsi">
             <p id="teksDeskripsi"></p>
             <h3 class="h6">Keunggulan</h3>
             <ul class="mb-0" id="daftarFitur"></ul>
           </div>
 
-          <div class="tab-pane fade" id="tabSpesifikasi">
+          <div class="tab-pane fade" id="tabSpesifikasi" role="tabpanel" aria-labelledby="btnTabSpesifikasi">
             <table class="table mb-0">
               <tbody id="tabelSpesifikasi"></tbody>
             </table>
@@ -159,6 +208,7 @@
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="data-produk.js"></script>
   <script src="keranjang.js"></script>
+  <script src="navigasi.js"></script>
   <script src="produk.js"></script>
 </body>
 </html>

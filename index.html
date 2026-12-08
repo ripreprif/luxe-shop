@@ -22,7 +22,7 @@
     <div class="container">
 
       <!-- Logo -->
-      <a class="navbar-brand fw-bold fs-4" href="#">
+      <a class="navbar-brand fw-bold fs-4" href="index.html">
         <span class="text-primary">Luxe</span> shop
       </a>
 
@@ -41,18 +41,34 @@
       <div class="collapse navbar-collapse" id="menuUtama">
 
         <!-- Kolom pencarian di tengah -->
-        <form class="d-flex flex-grow-1 mx-lg-5 my-3 my-lg-0" role="search">
+        <form class="flex-grow-1 mx-lg-5 my-3 my-lg-0" id="formCari" action="index.html" method="get" role="search" novalidate>
+          <label class="visually-hidden" for="inputCari">Cari produk</label>
           <input class="form-control rounded-pill px-4 bg-light"
-                 type="search" placeholder="Find your needed...">
+                 id="inputCari" type="search" name="q" placeholder="Search products..."
+                 minlength="2" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+          <div class="invalid-feedback px-3" id="bantuanCari">Masukkan minimal 2 karakter.</div>
         </form>
 
         <!-- Menu kanan -->
         <ul class="navbar-nav align-items-lg-center gap-lg-3">
-          <li class="nav-item"><a class="nav-link fw-semibold" href="#beranda">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="index.html" aria-current="page">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="keranjang.html"><i class="bi bi-cart3"></i> Cart <span class="badge-keranjang badge text-bg-primary rounded-pill d-none">0</span></a></li>
-          <li class="nav-item"><a class="nav-link" href="#populer">Search</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
-          <li class="nav-item"><a class="nav-link fs-5" href="#" aria-label="Notifikasi"><i class="bi bi-bell"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#populer">Search</a></li>
+          <li class="nav-item dropdown">
+            <button class="nav-link border-0 bg-transparent dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header" data-alamat="nama">Didin</h6></li>
+              <li><button type="button" class="dropdown-item" data-buka-alamat>Ubah alamat</button></li>
+              <li><a class="dropdown-item" href="keranjang.html">Keranjang</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="nav-link border-0 bg-transparent fs-5 position-relative" type="button" data-bs-toggle="dropdown" aria-label="Notifikasi" aria-expanded="false">
+              <i class="bi bi-bell"></i>
+              <span class="badge-notifikasi badge text-bg-danger rounded-pill d-none">0</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" id="menuNotifikasi"></ul>
+          </li>
         </ul>
       </div>
     </div>
@@ -62,10 +78,13 @@
   <main class="container py-4" id="beranda">
 
     <!-- Alamat pengiriman -->
-    <p class="text-secondary small mb-4">
-      <i class="bi bi-geo-alt-fill text-primary"></i> Deliver To
-      <strong class="text-dark">4140 Parker Rd. Allentown, New Mexico 31134</strong>
-    </p>
+    <div class="d-flex flex-wrap align-items-center gap-2 text-secondary small mb-4">
+      <span>
+        <i class="bi bi-geo-alt-fill text-primary" aria-hidden="true"></i> Deliver To
+        <strong class="text-dark" data-alamat="ringkas">Didin · 4140 Parker Rd. Allentown, New Mexico 31134</strong>
+      </span>
+      <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-buka-alamat>Ubah</button>
+    </div>
 
 
     <!-- ====================================================
@@ -74,14 +93,14 @@
     <section class="mb-5">
       <div class="row g-3 text-center">
 
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-brush"></i></div><small>Beauty</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-headphones"></i></div><small>Accessories</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-cup-hot"></i></div><small>Food &amp; Drink</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-phone"></i></div><small>Electronic</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-lamp"></i></div><small>Furniture</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-handbag"></i></div><small>Fashion</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-heart-pulse"></i></div><small>Health</small></div>
-        <div class="col-3 col-lg"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-journal-bookmark"></i></div><small>Stationery</small></div>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Beauty"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-brush"></i></div><small>Beauty</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Accessories"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-headphones"></i></div><small>Accessories</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Food%20%26%20Drink"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-cup-hot"></i></div><small>Food &amp; Drink</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Electronic"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-phone"></i></div><small>Electronic</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Furniture"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-lamp"></i></div><small>Furniture</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Fashion"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-handbag"></i></div><small>Fashion</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Health"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-heart-pulse"></i></div><small>Health</small></a>
+        <a class="col-3 col-lg kategori-tautan text-decoration-none text-dark" href="index.html?kategori=Stationery"><div class="ikon-kategori bg-white border rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"><i class="bi bi-journal-bookmark"></i></div><small>Stationery</small></a>
 
       </div>
     </section>
@@ -90,6 +109,21 @@
     <!-- ====================================================
          BANNER FLASH SALE
          ==================================================== -->
+    <section id="hasilPencarian" class="mb-5 d-none">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h4 mb-0" id="judulHasil">Hasil pencarian</h2>
+        <a href="index.html" class="text-primary text-decoration-none">Reset</a>
+      </div>
+      <div class="row g-3" id="daftarHasil"></div>
+      <div id="hasilKosong" class="bg-white border rounded-4 p-5 text-center d-none">
+        <i class="bi bi-search display-1 text-secondary"></i>
+        <h3 class="h5 mt-3">Produk tidak ditemukan</h3>
+        <p class="text-secondary">Coba kata kunci lain, atau pilih kategori yang tersedia.</p>
+        <a href="index.html" class="btn btn-primary">Kembali ke beranda</a>
+      </div>
+    </section>
+
+
     <section class="bg-dark text-white rounded-4 d-flex align-items-center p-4 p-lg-5 mb-5">
       <div>
         <h2 class="fw-bold display-6">6.6 Flash Sale</h2>
@@ -111,7 +145,7 @@
             12 : 56 : 32
           </span>
         </h3>
-        <a href="#" class="text-primary text-decoration-none">See all</a>
+        <a href="#semua-produk" class="text-primary text-decoration-none">See all</a>
       </div>
 
       <div class="row g-3">
@@ -128,7 +162,7 @@
             <p class="mb-1 small">MacBook Air 13 inci M2 (2024)</p>
             <strong class="d-block mb-2">Rp 17.600.000</strong>
             <!-- Tombol di atas link kartu (position-relative z-2) supaya tetap bisa diklik -->
-            <button class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="macbook-air-m2">
+            <button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="macbook-air-m2">
               <i class="bi bi-cart-plus"></i> Keranjang
             </button>
           </div>
@@ -146,7 +180,7 @@
             <p class="mb-1 small">iPad Air M2 (2024)</p>
             <strong class="d-block mb-2">Rp 12.800.000</strong>
             <!-- Tombol di atas link kartu (position-relative z-2) supaya tetap bisa diklik -->
-            <button class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="ipad-air-m2">
+            <button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="ipad-air-m2">
               <i class="bi bi-cart-plus"></i> Keranjang
             </button>
           </div>
@@ -164,7 +198,7 @@
             <p class="mb-1 small">Apple Watch Ultra 2 Ocean Band</p>
             <strong class="d-block mb-2">Rp 12.000.000</strong>
             <!-- Tombol di atas link kartu (position-relative z-2) supaya tetap bisa diklik -->
-            <button class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="apple-watch-ultra-2">
+            <button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="apple-watch-ultra-2">
               <i class="bi bi-cart-plus"></i> Keranjang
             </button>
           </div>
@@ -182,7 +216,7 @@
             <p class="mb-1 small">Speaker Sony SRS-XB23</p>
             <strong class="d-block mb-2">Rp 1.600.000</strong>
             <!-- Tombol di atas link kartu (position-relative z-2) supaya tetap bisa diklik -->
-            <button class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="sony-srs-xb23">
+            <button type="button" class="btn btn-outline-primary btn-sm w-100 position-relative z-2" data-tambah-keranjang="sony-srs-xb23">
               <i class="bi bi-cart-plus"></i> Keranjang
             </button>
           </div>
@@ -192,32 +226,38 @@
     </section>
 
 
+    <section class="mb-5" id="semua-produk">
+      <h2 class="h4 mb-3">Semua produk</h2>
+      <div class="row g-3" id="daftarSemua"></div>
+    </section>
+
+
         <!-- ====================================================
          PENCARIAN POPULER
          ==================================================== -->
     <section class="mb-5" id="populer">
-      <h3 class="h4 mb-3">Popular Search</h3>
+      <h2 class="h4 mb-3">Popular Search</h2>
 
       <div class="row g-3">
         <div class="col-6 col-lg-3">
-          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+          <a href="index.html?q=Adidas%20Shoe" class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3 text-decoration-none text-dark h-100">
             <i class="bi bi-bag fs-2 text-primary"></i> Adidas Shoe
-          </div>
+          </a>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+          <a href="index.html?q=Gaming%20Chair" class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3 text-decoration-none text-dark h-100">
             <i class="bi bi-controller fs-2 text-primary"></i> Gaming Chair
-          </div>
+          </a>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
+          <a href="index.html?q=MacBook" class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3 text-decoration-none text-dark h-100">
             <i class="bi bi-laptop fs-2 text-primary"></i> MacBook
-          </div>
+          </a>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3">
-            <i class="bi bi-smartwatch fs-2 text-primary"></i> Fossil Watch
-          </div>
+          <a href="index.html?q=Watch" class="bg-white border rounded-4 p-3 d-flex align-items-center gap-3 text-decoration-none text-dark h-100">
+            <i class="bi bi-smartwatch fs-2 text-primary"></i> Watch
+          </a>
         </div>
       </div>
     </section>
@@ -240,6 +280,8 @@
   <!-- JavaScript kustom kita (hitung total keranjang) -->
   <script src="data-produk.js"></script>
   <script src="keranjang.js"></script>
+  <script src="navigasi.js"></script>
+  <script src="beranda.js"></script>
 
 </body>
 </html>

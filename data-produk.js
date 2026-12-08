@@ -16,10 +16,11 @@ const daftarProduk = [
   // ================= Produk Flash Sale =================
   {
     id: 'macbook-air-m2',
+    kategori: 'Electronic',
     nama: 'MacBook Air 13 inci M2 (2024)',
     ikon: 'bi-laptop',
     gambar: 'images/macbook_air_13_inci_m2_2024.webp',
-    video: 'https://youtube.com/embed/VFPReCMxITg?si=hTXOWY3sQhQUB9i3',
+    video: 'https://www.youtube.com/embed/VFPReCMxITg',
     harga: 17600000, hargaCoret: 19560000, diskon: 10,
     rating: 4.9, terjual: 312, stok: 24, lokasi: 'Jakarta Barat',
     ringkasan: 'Laptop tipis dan ringan bertenaga chip Apple M2.',
@@ -42,10 +43,11 @@ const daftarProduk = [
   },
   {
     id: 'ipad-air-m2',
+    kategori: 'Electronic',
     nama: 'iPad Air M2 (2024)',
     ikon: 'bi-tablet',
     gambar: 'images/ipad_air_m2_2024.avif',
-    video: 'videos/ipad-air-m2.mp4',
+    video: '',
     harga: 12800000, hargaCoret: 14220000, diskon: 10,
     rating: 4.8, terjual: 205, stok: 18, lokasi: 'Jakarta Barat',
     ringkasan: 'Tablet bertenaga chip M2 untuk mencatat, menggambar, dan hiburan.',
@@ -67,10 +69,11 @@ const daftarProduk = [
   },
   {
     id: 'apple-watch-ultra-2',
+    kategori: 'Accessories',
     nama: 'Apple Watch Ultra 2 Ocean Band',
     ikon: 'bi-smartwatch',
     gambar: 'images/Apple_Watch_Ultra_2_Titanium_Blue_Ocean_Band_11zon.webp',
-    video: 'videos/apple-watch-ultra-2.mp4',
+    video: '',
     harga: 12000000, hargaCoret: 12900000, diskon: 7,
     rating: 4.9, terjual: 148, stok: 12, lokasi: 'Surabaya',
     ringkasan: 'Jam tangan pintar bercasing titanium untuk olahraga dan petualangan.',
@@ -92,10 +95,11 @@ const daftarProduk = [
   },
   {
     id: 'sony-srs-xb23',
+    kategori: 'Electronic',
     nama: 'Speaker Sony SRS-XB23',
     ikon: 'bi-speaker',
     gambar: 'images/Speaker_Sony_SRS_XB23.jpg',
-    video: 'videos/sony-srs-xb23.mp4',
+    video: '',
     harga: 1600000, hargaCoret: 1880000, diskon: 15,
     rating: 4.8, terjual: 540, stok: 60, lokasi: 'Bandung',
     ringkasan: 'Speaker Bluetooth portabel dengan bass kuat dan tahan air.',
@@ -119,6 +123,7 @@ const daftarProduk = [
   // ================= Produk Rekomendasi =================
   {
     id: 'new-balance-550',
+    kategori: 'Fashion',
     nama: "New Balance 550 Men's sneakers Shoes - Beige",
     ikon: 'bi-bag',
     gambar: '',
@@ -133,6 +138,7 @@ const daftarProduk = [
   },
   {
     id: 'iphone-14-pro-max',
+    kategori: 'Electronic',
     nama: 'iPhone 14 Pro Max 2024 Black variant',
     ikon: 'bi-phone',
     gambar: '',
@@ -147,6 +153,7 @@ const daftarProduk = [
   },
   {
     id: 'air-buds',
+    kategori: 'Accessories',
     nama: "Air buds for Men's sneakers - Beige",
     ikon: 'bi-headphones',
     gambar: '',
@@ -161,6 +168,7 @@ const daftarProduk = [
   },
   {
     id: 'new-balance-tshirt',
+    kategori: 'Fashion',
     nama: "New Balance 550 Men's sneakers T-shirt - Beige",
     ikon: 'bi-bag-heart',
     gambar: '',
