@@ -10,6 +10,12 @@ function renderDaftar(wadah, daftar) {
   wadah.innerHTML = daftar.map(buatKartuProduk).join('');
 }
 
+var idFlashSale = ['macbook-air-m2', 'ipad-air-m2', 'apple-watch-ultra-2', 'sony-srs-xb23'];
+var daftarFlashSale = document.getElementById('daftarFlashSale');
+if (daftarFlashSale) {
+  renderDaftar(daftarFlashSale, idFlashSale.map(cariProduk).filter(Boolean));
+}
+
 var daftarSemua = document.getElementById('daftarSemua');
 if (daftarSemua) {
   renderDaftar(daftarSemua, daftarProduk);
